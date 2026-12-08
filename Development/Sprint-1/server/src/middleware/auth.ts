@@ -2,14 +2,17 @@
  * Authentication middleware.
  * verifyToken checks the login token sent in the Authorization header.
  * requireRole only lets users with the given roles continue.
+ * requireMfa makes sure an administrator logged in with an MFA code.
  */
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { AppError } from './errorHandler';
+import { isMfaRequired } from '../utils/mfa';
 
 export interface TokenUser {
   id: number;
   role: string;
+  mfa?: boolean;
 }
 
 // a request that has passed verifyToken
@@ -43,4 +46,12 @@ export function requireRole(...roles: string[]) {
     }
     next();
   };
+}
+
+// Administrators must have logged in with an MFA code (older tokens without it are refused)
+export function requireMfa(req: AuthRequest, res: Response, next: NextFunction) {
+  if (req.user && isMfaRequired(req.user.role) && !req.user.mfa) {
+    return next(new AppError(401, 'Please log in again with your authenticator code'));
+  }
+  next();
 }

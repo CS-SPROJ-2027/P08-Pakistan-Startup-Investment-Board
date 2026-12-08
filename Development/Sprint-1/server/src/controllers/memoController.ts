@@ -149,6 +149,7 @@ export async function getEvidence(req: AuthRequest, res: Response, next: NextFun
       sheets.push({ name: sheet.name, rows });
     });
 
+    await logAction(req.user!.id, 'document_viewed', profileId, `${doc.file_name} opened from the memo`);
     res.json({ fileName: doc.file_name, sheets });
   } catch (err) {
     next(err);

@@ -26,6 +26,7 @@ function Navbar({ user, onLogout }: Props) {
           {user.role === 'admin' && <Link to="/admin/users">Approve Accounts</Link>}
           {user.role === 'admin' && <Link to="/admin/quarantine">Quarantined Files</Link>}
           {user.role === 'admin' && <Link to="/admin/disputes">Disputes</Link>}
+          {user.role === 'admin' && <Link to="/admin/audit">Audit Log</Link>}
           <span className="nav-user">{user.fullName} ({user.role})</span>
           <button className="nav-button" onClick={onLogout}>Logout</button>
         </>

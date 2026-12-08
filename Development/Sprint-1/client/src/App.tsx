@@ -25,6 +25,7 @@ import Memo from './pages/Memo';
 import Evidence from './pages/Evidence';
 import Programs from './pages/Programs';
 import ProgramFormPage from './pages/ProgramForm';
+import AdminAudit from './pages/AdminAudit';
 import NotFound from './pages/NotFound';
 import { getSavedUser, clearLogin } from './auth';
 import { User } from './types';
@@ -132,6 +133,14 @@ function App() {
             element={
               <ProtectedRoute user={user} roles={['founder']}>
                 <AccessSettings />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/audit"
+            element={
+              <ProtectedRoute user={user} roles={['admin']}>
+                <AdminAudit />
               </ProtectedRoute>
             }
           />

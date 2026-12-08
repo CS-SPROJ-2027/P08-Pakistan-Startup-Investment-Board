@@ -184,3 +184,27 @@ CREATE TABLE IF NOT EXISTS cohorts (
   name VARCHAR(170) NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
+
+-- UC-022: Review Audit Log
+-- E2: audit log entries can never be changed or deleted, not even by the app itself
+CREATE OR REPLACE FUNCTION stop_audit_log_changes() RETURNS trigger AS $$
+BEGIN
+  RAISE EXCEPTION 'Audit log entries cannot be changed or deleted';
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS audit_log_no_change ON audit_log;
+CREATE TRIGGER audit_log_no_change BEFORE UPDATE OR DELETE ON audit_log
+  FOR EACH ROW EXECUTE FUNCTION stop_audit_log_changes();
+
+DROP TRIGGER IF EXISTS audit_log_no_truncate ON audit_log;
+CREATE TRIGGER audit_log_no_truncate BEFORE TRUNCATE ON audit_log
+  FOR EACH STATEMENT EXECUTE FUNCTION stop_audit_log_changes();
+
+-- searches by date are the most common
+CREATE INDEX IF NOT EXISTS audit_log_created_at ON audit_log (created_at);
+
+-- UC-022 precondition: administrators log in with MFA (a 6-digit code from an authenticator app)
+-- mfa_secret is stored encrypted; mfa_enabled becomes true after the first correct code
+ALTER TABLE users ADD COLUMN IF NOT EXISTS mfa_secret VARCHAR(200);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS mfa_enabled BOOLEAN NOT NULL DEFAULT false;

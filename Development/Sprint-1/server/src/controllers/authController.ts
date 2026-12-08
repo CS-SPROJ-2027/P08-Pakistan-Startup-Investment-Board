@@ -8,6 +8,8 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import pool from '../config/db';
 import logger from '../config/logger';
+import { logAction } from '../utils/auditLog';
+import { isMfaRequired, createSecret, getQrCode, isCodeCorrect, encryptSecret, decryptSecret } from '../utils/mfa';
 import { AppError } from '../middleware/errorHandler';
 import { AuthRequest } from '../middleware/auth';
 
@@ -91,15 +93,82 @@ export async function login(req: Request, res: Response, next: NextFunction) {
       throw new AppError(403, `Your registration was rejected. Reason: ${user.rejection_reason}`);
     }
 
-    const token = jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET as string, {
-      expiresIn: (process.env.JWT_EXPIRES_IN || '8h') as jwt.SignOptions['expiresIn'],
-    });
+    // administrators also need a code from their authenticator app
+    if (isMfaRequired(user.role)) {
+      // short ticket that only allows the MFA step, valid for 5 minutes
+      const mfaToken = jwt.sign({ id: user.id, purpose: 'mfa' }, process.env.JWT_SECRET as string, { expiresIn: '5m' });
+
+      if (!user.mfa_enabled) {
+        // first time: a new secret is shown as a QR code to scan
+        const secret = createSecret();
+        await pool.query('UPDATE users SET mfa_secret = $1 WHERE id = $2', [encryptSecret(secret), user.id]);
+        return res.json({ mfaSetup: true, mfaToken, qrCode: await getQrCode(user.email, secret), secret });
+      }
+      return res.json({ mfaRequired: true, mfaToken });
+    }
 
     logger.info(`User logged in: ${user.email}`);
-    res.json({
-      token,
-      user: { id: user.id, fullName: user.full_name, email: user.email, role: user.role },
-    });
+    res.json(createLogin(user, false));
+  } catch (err) {
+    next(err);
+  }
+}
+
+// The login token and user details sent to the browser
+function createLogin(user: any, mfa: boolean) {
+  const token = jwt.sign({ id: user.id, role: user.role, mfa }, process.env.JWT_SECRET as string, {
+    expiresIn: (process.env.JWT_EXPIRES_IN || '8h') as jwt.SignOptions['expiresIn'],
+  });
+  return { token, user: { id: user.id, fullName: user.full_name, email: user.email, role: user.role } };
+}
+
+// wrong MFA codes per user; after 5 the user must wait 15 minutes.
+// Kept in memory, so it resets if the server restarts (fine for one server).
+const failedCodes = new Map<number, { count: number; lockedUntil: number }>();
+const MAX_WRONG_CODES = 5;
+
+// Second login step for administrators: checks the 6-digit code
+export async function verifyMfa(req: Request, res: Response, next: NextFunction) {
+  try {
+    const code = typeof req.body.code === 'string' ? req.body.code.trim() : '';
+
+    let ticket: any;
+    try {
+      ticket = jwt.verify(req.body.mfaToken, process.env.JWT_SECRET as string);
+    } catch {
+      throw new AppError(401, 'This login has expired. Please enter your email and password again');
+    }
+    if (ticket.purpose !== 'mfa') {
+      throw new AppError(401, 'Please enter your email and password again');
+    }
+
+    const failed = failedCodes.get(ticket.id);
+    if (failed && failed.lockedUntil > Date.now()) {
+      throw new AppError(429, 'Too many wrong codes. Please try again in 15 minutes');
+    }
+
+    const result = await pool.query('SELECT * FROM users WHERE id = $1', [ticket.id]);
+    const user = result.rows[0];
+    if (!user || !user.mfa_secret) {
+      throw new AppError(401, 'Please enter your email and password again');
+    }
+
+    if (!isCodeCorrect(code, decryptSecret(user.mfa_secret))) {
+      const count = (failed ? failed.count : 0) + 1;
+      failedCodes.set(user.id, { count, lockedUntil: count >= MAX_WRONG_CODES ? Date.now() + 15 * 60 * 1000 : 0 });
+      await logAction(user.id, 'mfa_failed', null, `Wrong MFA code (${count} in a row)`);
+      throw new AppError(401, 'Incorrect code. Check the code in your authenticator app');
+    }
+
+    failedCodes.delete(user.id);
+    if (!user.mfa_enabled) {
+      await pool.query('UPDATE users SET mfa_enabled = true WHERE id = $1', [user.id]);
+      await logAction(user.id, 'mfa_enabled', null, 'Authenticator app set up');
+    }
+    await logAction(user.id, 'admin_login', null, 'Administrator logged in with MFA');
+
+    logger.info(`Admin logged in with MFA: ${user.email}`);
+    res.json(createLogin(user, true));
   } catch (err) {
     next(err);
   }

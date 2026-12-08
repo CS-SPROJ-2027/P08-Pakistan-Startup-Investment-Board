@@ -213,3 +213,11 @@ label.inline {
   font-weight: normal;
   margin-right: 16px;
 }
+
+/* UC-022: audit log filters side by side */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}

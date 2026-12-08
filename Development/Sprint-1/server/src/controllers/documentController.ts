@@ -197,6 +197,7 @@ export async function downloadDocument(req: AuthRequest, res: Response, next: Ne
 
     const doc = result.rows[0];
     const file = decryptFile(doc.file_data, doc.iv, doc.auth_tag);
+    await logAction(req.user!.id, 'document_downloaded', profileId, `${doc.file_name} downloaded`);
     res.setHeader('Content-Type', getContentType(doc.file_name));
     res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(doc.file_name)}"`);
     res.send(file);
