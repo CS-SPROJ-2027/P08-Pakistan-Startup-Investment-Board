@@ -9,6 +9,7 @@ import jwt from 'jsonwebtoken';
 import pool from '../config/db';
 import logger from '../config/logger';
 import { logAction } from '../utils/auditLog';
+import { hashToken } from '../utils/investorRules';
 import { isMfaRequired, createSecret, getQrCode, isCodeCorrect, encryptSecret, decryptSecret } from '../utils/mfa';
 import { AppError } from '../middleware/errorHandler';
 import { AuthRequest } from '../middleware/auth';
@@ -48,7 +49,8 @@ export async function register(req: Request, res: Response, next: NextFunction) 
       throw new AppError(400, errorMessage);
     }
 
-    const { fullName, password, role, organisation } = req.body;
+    const { fullName, password } = req.body;
+    let { role, organisation } = req.body;
     const email = req.body.email.trim().toLowerCase();
 
     const existing = await pool.query('SELECT id FROM users WHERE email = $1', [email]);
@@ -56,12 +58,40 @@ export async function register(req: Request, res: Response, next: NextFunction) 
       throw new AppError(409, 'An account with this email already exists');
     }
 
+    // UC-003: an invited analyst joins the inviting investor organisation.
+    // Role and organisation come from the invitation, not from the form.
+    let invitationId: number | null = null;
+    if (req.body.inviteToken) {
+      const invite = await pool.query(
+        `SELECT i.id, i.email, o.name FROM invitations i JOIN investor_orgs o ON o.id = i.investor_org_id
+         WHERE i.token_hash = $1 AND i.status = 'pending' AND i.expires_at > NOW() AND o.deactivated_at IS NULL`,
+        [hashToken(String(req.body.inviteToken))]
+      );
+      if (invite.rows.length === 0) {
+        throw new AppError(400, 'This invitation link is not valid or has expired');
+      }
+      if (invite.rows[0].email !== email) {
+        throw new AppError(400, 'Please register with the email address the invitation was sent to');
+      }
+      invitationId = invite.rows[0].id;
+      role = 'investor';
+      organisation = invite.rows[0].name;
+    }
+
     const passwordHash = await bcrypt.hash(password, 10);
-    await pool.query(
+    const created = await pool.query(
       `INSERT INTO users (full_name, email, password_hash, role, organisation)
-       VALUES ($1, $2, $3, $4, $5)`,
+       VALUES ($1, $2, $3, $4, $5) RETURNING id`,
       [fullName.trim(), email, passwordHash, role, organisation.trim()]
     );
+
+    if (invitationId) {
+      await pool.query(`UPDATE invitations SET status = 'accepted', accepted_user_id = $1 WHERE id = $2`, [
+        created.rows[0].id,
+        invitationId,
+      ]);
+      await logAction(created.rows[0].id, 'invitation_accepted', null, `${email} registered through an invitation to "${organisation}"`);
+    }
 
     logger.info(`New ${role} registered: ${email}`);
     res.status(201).json({

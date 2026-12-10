@@ -17,6 +17,8 @@ import documentRoutes from './routes/documentRoutes';
 import readinessRoutes from './routes/readinessRoutes';
 import programRoutes from './routes/programRoutes';
 import applicationRoutes from './routes/applicationRoutes';
+import investorNetworkRoutes from './routes/investorNetworkRoutes';
+import { checkInvitation } from './controllers/investorNetworkController';
 import { getNotifications } from './controllers/applicationController';
 import { verifyToken } from './middleware/auth';
 
@@ -44,6 +46,8 @@ app.use('/api/documents', documentRoutes);
 app.use('/api/readiness', readinessRoutes);
 app.use('/api/programs', programRoutes);
 app.use('/api/applications', applicationRoutes);
+app.use('/api/investor-network', investorNetworkRoutes);
+app.get('/api/invitations/:token', checkInvitation);
 app.get('/api/notifications', verifyToken, getNotifications);
 
 app.use('/api', notFound);

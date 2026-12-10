@@ -93,6 +93,15 @@ export async function grantAccess(req: AuthRequest, res: Response, next: NextFun
       throw new AppError(404, 'This organisation is not registered on PSIB');
     }
 
+    // UC-003: an investor organisation deactivated by its incubator cannot be given access
+    const deactivated = await pool.query(
+      'SELECT id FROM investor_orgs WHERE LOWER(name) = LOWER($1) AND deactivated_at IS NOT NULL',
+      [organisation]
+    );
+    if (deactivated.rows.length > 0) {
+      throw new AppError(409, 'This investor organisation has been deactivated');
+    }
+
     const existing = await pool.query(
       'SELECT id FROM access_grants WHERE profile_id = $1 AND organisation = $2 AND revoked_at IS NULL',
       [profile.id, organisation]

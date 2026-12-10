@@ -241,3 +241,36 @@ CREATE TABLE IF NOT EXISTS notifications (
   link VARCHAR(200),
   created_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
+
+-- UC-003: Manage Investor Network
+-- name is unique (ignoring capitals); analysts are linked through users.organisation = name
+CREATE TABLE IF NOT EXISTS investor_orgs (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  org_type VARCHAR(30) NOT NULL,
+  contact_name VARCHAR(100) NOT NULL,
+  contact_email VARCHAR(255) NOT NULL,
+  sectors JSONB NOT NULL DEFAULT '[]',
+  stages JSONB NOT NULL DEFAULT '[]',
+  ticket_min_pkr BIGINT NOT NULL,
+  ticket_max_pkr BIGINT NOT NULL,
+  added_by_org VARCHAR(150) NOT NULL,
+  created_by INTEGER NOT NULL REFERENCES users(id),
+  deactivated_at TIMESTAMP,
+  created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS investor_orgs_name ON investor_orgs (LOWER(name));
+
+-- only a hash of the invitation token is stored, the link itself is shown once to the manager
+CREATE TABLE IF NOT EXISTS invitations (
+  id SERIAL PRIMARY KEY,
+  investor_org_id INTEGER NOT NULL REFERENCES investor_orgs(id),
+  email VARCHAR(255) NOT NULL,
+  token_hash VARCHAR(64) NOT NULL UNIQUE,
+  status VARCHAR(20) NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'accepted', 'cancelled')),
+  expires_at TIMESTAMP NOT NULL,
+  invited_by INTEGER NOT NULL REFERENCES users(id),
+  accepted_user_id INTEGER REFERENCES users(id),
+  created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);

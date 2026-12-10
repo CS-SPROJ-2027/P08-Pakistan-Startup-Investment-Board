@@ -23,6 +23,7 @@ function Navbar({ user, onLogout }: Props) {
           {user.role === 'founder' && <Link to="/apply">Programs</Link>}
           {user.role === 'founder' && <Link to="/access">Access</Link>}
           {user.role === 'incubator' && <Link to="/programs">Programs</Link>}
+          {user.role === 'incubator' && <Link to="/investor-network">Investor Network</Link>}
           {(user.role === 'investor' || user.role === 'incubator') && <Link to="/startups">Shared Startups</Link>}
           {user.role === 'admin' && <Link to="/admin/users">Approve Accounts</Link>}
           {user.role === 'admin' && <Link to="/admin/quarantine">Quarantined Files</Link>}

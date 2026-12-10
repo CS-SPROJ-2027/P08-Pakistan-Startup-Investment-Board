@@ -2,9 +2,11 @@
  * UC-001: Registration page.
  * The user picks a role and fills in their details.
  * All fields are required. Founders enter their company, others their organisation.
+ * UC-003: an analyst opening an invitation link registers as an investor of the
+ * inviting organisation, with the invited email.
  */
-import { useState, ChangeEvent, FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState, ChangeEvent, FormEvent } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { apiRequest } from '../api';
 
 const emptyForm = {
@@ -21,6 +23,20 @@ function Register() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
+  const [searchParams] = useSearchParams();
+  const inviteToken = searchParams.get('invite');
+  const [invitedTo, setInvitedTo] = useState('');
+
+  // check the invitation link and fill in the email and organisation
+  useEffect(() => {
+    if (!inviteToken) return;
+    apiRequest(`/invitations/${inviteToken}`)
+      .then((data) => {
+        setInvitedTo(data.organisation);
+        setForm((current) => ({ ...current, role: 'investor', email: data.email, organisation: data.organisation }));
+      })
+      .catch((err: Error) => setError(err.message));
+  }, [inviteToken]);
 
   function handleChange(e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -38,9 +54,10 @@ function Register() {
 
     setLoading(true);
     try {
-      const data = await apiRequest('/auth/register', 'POST', form);
+      const data = await apiRequest('/auth/register', 'POST', { ...form, inviteToken });
       setSuccess(data.message);
       setForm(emptyForm);
+      setInvitedTo('');
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -51,9 +68,10 @@ function Register() {
   return (
     <div className="card form-card">
       <h2>Create an account</h2>
+      {invitedTo && <p className="success">You were invited to join {invitedTo} as an investor analyst.</p>}
       <form onSubmit={handleSubmit}>
         <label htmlFor="role">I am a</label>
-        <select id="role" name="role" value={form.role} onChange={handleChange}>
+        <select id="role" name="role" value={form.role} onChange={handleChange} disabled={!!invitedTo}>
           <option value="founder">Founder</option>
           <option value="investor">Investor</option>
           <option value="incubator">Incubator Manager</option>
@@ -63,10 +81,17 @@ function Register() {
         <input id="fullName" name="fullName" value={form.fullName} onChange={handleChange} required />
 
         <label htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" value={form.email} onChange={handleChange} required />
+        <input id="email" name="email" type="email" value={form.email} onChange={handleChange} readOnly={!!invitedTo} required />
 
         <label htmlFor="organisation">{form.role === 'founder' ? 'Company name' : 'Organisation'}</label>
-        <input id="organisation" name="organisation" value={form.organisation} onChange={handleChange} required />
+        <input
+          id="organisation"
+          name="organisation"
+          value={form.organisation}
+          onChange={handleChange}
+          readOnly={!!invitedTo}
+          required
+        />
 
         <label htmlFor="password">Password (at least 8 characters)</label>
         <input id="password" name="password" type="password" value={form.password} onChange={handleChange} required />

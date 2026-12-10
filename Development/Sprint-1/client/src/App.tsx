@@ -28,6 +28,7 @@ import ProgramFormPage from './pages/ProgramForm';
 import AdminAudit from './pages/AdminAudit';
 import ApplyPrograms from './pages/ApplyPrograms';
 import ProgramApplications from './pages/ProgramApplications';
+import InvestorNetwork from './pages/InvestorNetwork';
 import NotFound from './pages/NotFound';
 import { getSavedUser, clearLogin } from './auth';
 import { User } from './types';
@@ -143,6 +144,14 @@ function App() {
             element={
               <ProtectedRoute user={user} roles={['admin']}>
                 <AdminAudit />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/investor-network"
+            element={
+              <ProtectedRoute user={user} roles={['incubator']}>
+                <InvestorNetwork />
               </ProtectedRoute>
             }
           />
