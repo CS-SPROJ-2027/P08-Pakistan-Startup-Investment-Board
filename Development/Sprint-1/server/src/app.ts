@@ -16,6 +16,9 @@ import investorRoutes from './routes/investorRoutes';
 import documentRoutes from './routes/documentRoutes';
 import readinessRoutes from './routes/readinessRoutes';
 import programRoutes from './routes/programRoutes';
+import applicationRoutes from './routes/applicationRoutes';
+import { getNotifications } from './controllers/applicationController';
+import { verifyToken } from './middleware/auth';
 
 const app = express();
 
@@ -40,6 +43,8 @@ app.use('/api/startups', investorRoutes);
 app.use('/api/documents', documentRoutes);
 app.use('/api/readiness', readinessRoutes);
 app.use('/api/programs', programRoutes);
+app.use('/api/applications', applicationRoutes);
+app.get('/api/notifications', verifyToken, getNotifications);
 
 app.use('/api', notFound);
 

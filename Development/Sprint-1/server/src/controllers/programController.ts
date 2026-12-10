@@ -35,6 +35,8 @@ function rowToProgram(row: any) {
     rubricVersion: row.rubric_version,
     status: row.status,
     cohortName: row.cohort_name || null,
+    cohortSize: Number(row.cohort_size || 0),
+    applicationCount: Number(row.application_count || 0),
     createdBy: row.created_by_name || null,
     updatedAt: row.updated_at,
   };
@@ -58,7 +60,9 @@ export async function getPrograms(req: AuthRequest, res: Response, next: NextFun
   try {
     const organisation = await getOrganisation(req.user!.id);
     const result = await pool.query(
-      `SELECT p.*, c.name AS cohort_name, u.full_name AS created_by_name
+      `SELECT p.*, c.name AS cohort_name, u.full_name AS created_by_name,
+              (SELECT COUNT(*) FROM cohort_members m WHERE m.cohort_id = c.id) AS cohort_size,
+              (SELECT COUNT(*) FROM applications a WHERE a.program_id = p.id AND a.status <> 'withdrawn') AS application_count
        FROM programs p
        JOIN users u ON u.id = p.created_by
        LEFT JOIN cohorts c ON c.program_id = p.id

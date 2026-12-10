@@ -208,3 +208,36 @@ CREATE INDEX IF NOT EXISTS audit_log_created_at ON audit_log (created_at);
 -- mfa_secret is stored encrypted; mfa_enabled becomes true after the first correct code
 ALTER TABLE users ADD COLUMN IF NOT EXISTS mfa_secret VARCHAR(200);
 ALTER TABLE users ADD COLUMN IF NOT EXISTS mfa_enabled BOOLEAN NOT NULL DEFAULT false;
+
+-- UC-007: Receive and Rank Startup Applications
+-- report_id is the readiness report used for the fit score when the founder applied
+CREATE TABLE IF NOT EXISTS applications (
+  id SERIAL PRIMARY KEY,
+  program_id INTEGER NOT NULL REFERENCES programs(id),
+  profile_id INTEGER NOT NULL REFERENCES startup_profiles(id),
+  report_id INTEGER NOT NULL REFERENCES readiness_reports(id),
+  status VARCHAR(20) NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'accepted', 'waitlisted', 'rejected', 'withdrawn')),
+  consent_given_at TIMESTAMP NOT NULL,
+  decided_by INTEGER REFERENCES users(id),
+  decided_at TIMESTAMP,
+  created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+  UNIQUE (program_id, profile_id)
+);
+
+-- startups accepted into a program's cohort
+CREATE TABLE IF NOT EXISTS cohort_members (
+  id SERIAL PRIMARY KEY,
+  cohort_id INTEGER NOT NULL REFERENCES cohorts(id),
+  profile_id INTEGER NOT NULL REFERENCES startup_profiles(id),
+  added_at TIMESTAMP NOT NULL DEFAULT NOW(),
+  UNIQUE (cohort_id, profile_id)
+);
+
+-- in-app notifications (used instead of email for now)
+CREATE TABLE IF NOT EXISTS notifications (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id),
+  message VARCHAR(300) NOT NULL,
+  link VARCHAR(200),
+  created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);

@@ -16,6 +16,8 @@ interface Program {
   stages: string[];
   status: string;
   cohortName: string | null;
+  cohortSize: number;
+  applicationCount: number;
   createdBy: string | null;
 }
 
@@ -85,6 +87,7 @@ function Programs() {
                 <th>Stages</th>
                 <th>Cohort</th>
                 <th>Applications</th>
+                <th></th>
               </tr>
             </thead>
             <tbody>
@@ -99,7 +102,9 @@ function Programs() {
                   </td>
                   <td>{program.sectors.join(', ')}</td>
                   <td>{program.stages.join(', ')}</td>
-                  <td>{program.cohortName} (0 startups)</td>
+                  <td>
+                    {program.cohortName} ({program.cohortSize} startups)
+                  </td>
                   <td>
                     {program.status === 'open' ? (
                       <strong>Open</strong>
@@ -111,6 +116,9 @@ function Programs() {
                         </button>
                       </>
                     )}
+                  </td>
+                  <td>
+                    <Link to={`/programs/${program.id}/applications`}>View applications ({program.applicationCount})</Link>
                   </td>
                 </tr>
               ))}

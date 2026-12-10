@@ -26,6 +26,8 @@ import Evidence from './pages/Evidence';
 import Programs from './pages/Programs';
 import ProgramFormPage from './pages/ProgramForm';
 import AdminAudit from './pages/AdminAudit';
+import ApplyPrograms from './pages/ApplyPrograms';
+import ProgramApplications from './pages/ProgramApplications';
 import NotFound from './pages/NotFound';
 import { getSavedUser, clearLogin } from './auth';
 import { User } from './types';
@@ -141,6 +143,22 @@ function App() {
             element={
               <ProtectedRoute user={user} roles={['admin']}>
                 <AdminAudit />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/apply"
+            element={
+              <ProtectedRoute user={user} roles={['founder']}>
+                <ApplyPrograms />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/programs/:id/applications"
+            element={
+              <ProtectedRoute user={user} roles={['incubator']}>
+                <ProgramApplications />
               </ProtectedRoute>
             }
           />

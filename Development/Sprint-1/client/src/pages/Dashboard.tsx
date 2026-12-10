@@ -1,6 +1,7 @@
 /**
  * Dashboard page shown after login.
  * Founders also see their startup profile status here.
+ * Everyone sees their latest notifications (UC-007).
  */
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -9,6 +10,13 @@ import { User } from '../types';
 
 interface Props {
   user: User;
+}
+
+interface Notification {
+  id: number;
+  message: string;
+  link: string | null;
+  created_at: string;
 }
 
 interface ProfileSummary {
@@ -21,6 +29,13 @@ interface ProfileSummary {
 function Dashboard({ user }: Props) {
   const [summary, setSummary] = useState<ProfileSummary | null>(null);
   const [error, setError] = useState('');
+  const [notifications, setNotifications] = useState<Notification[]>([]);
+
+  useEffect(() => {
+    apiRequest('/notifications')
+      .then((data) => setNotifications(data.notifications))
+      .catch(() => setNotifications([]));
+  }, []);
 
   useEffect(() => {
     if (user.role !== 'founder') {
@@ -81,8 +96,27 @@ function Dashboard({ user }: Props) {
           <p>
             <Link to="/readiness">Run a readiness check</Link>
           </p>
+          <p>
+            <Link to="/apply">Apply to incubation programs</Link>
+          </p>
         </div>
       )}
+
+      <div className="card">
+        <h3>Notifications</h3>
+        {notifications.length === 0 ? (
+          <p className="muted">No notifications yet.</p>
+        ) : (
+          <ul>
+            {notifications.map((n) => (
+              <li key={n.id}>
+                {n.link ? <Link to={n.link}>{n.message}</Link> : n.message}{' '}
+                <span className="muted">({new Date(n.created_at).toLocaleString()})</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </div>
   );
 }
