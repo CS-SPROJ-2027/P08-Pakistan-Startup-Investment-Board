@@ -41,7 +41,7 @@ function readFilters(query: any): Filters {
   // the browser sends the start and end of the chosen days as exact times,
   // so the search follows the administrator's own time zone
   const time = (value: unknown) =>
-    typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(value) && !isNaN(Date.parse(value)) ? value : '';
+    typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(value) && !Number.isNaN(Date.parse(value)) ? value : '';
   return {
     startupId: id(query.startupId),
     userId: id(query.userId),
@@ -175,12 +175,12 @@ export async function getAuditEntry(req: AuthRequest, res: Response, next: NextF
 
 // One CSV cell: wrapped in quotes, quotes inside doubled.
 // A leading = + - @ is escaped so Excel does not run it as a formula.
-function csvCell(value: unknown) {
-  let text = value === null || value === undefined ? '' : String(value);
+function csvCell(value: string | number | null) {
+  let text = String(value ?? '');
   if (/^[=+\-@]/.test(text)) {
     text = `'${text}`;
   }
-  return `"${text.replace(/"/g, '""')}"`;
+  return `"${text.replaceAll('"', '""')}"`;
 }
 
 // Step 5: the search results as a CSV file

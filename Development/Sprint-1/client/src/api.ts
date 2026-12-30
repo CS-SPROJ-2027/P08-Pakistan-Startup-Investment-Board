@@ -26,12 +26,19 @@ export async function apiRequest(url: string, method = 'GET', body?: object | Fo
     headers.Authorization = `Bearer ${token}`;
   }
 
+  let requestBody: string | FormData | undefined;
+  if (isFile) {
+    requestBody = body;
+  } else if (body) {
+    requestBody = JSON.stringify(body);
+  }
+
   let response: Response;
   try {
     response = await fetch(`/api${url}`, {
       method,
       headers,
-      body: isFile ? body : body ? JSON.stringify(body) : undefined,
+      body: requestBody,
     });
   } catch {
     throw new ApiError('Could not connect to the server. Is it running?', {});

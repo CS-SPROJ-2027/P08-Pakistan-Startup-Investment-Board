@@ -16,8 +16,13 @@ import { Flag } from '../utils/readinessRules';
 
 // Turns "3,7,9" or [3, 7, 9] into a list of unique ids
 function parseIds(value: unknown) {
-  const parts = Array.isArray(value) ? value : String(value || '').split(',');
-  const ids = parts.map((part) => Number(part)).filter((id) => Number.isInteger(id) && id > 0);
+  let parts: unknown[] = [];
+  if (Array.isArray(value)) {
+    parts = value;
+  } else if (typeof value === 'string') {
+    parts = value.split(',');
+  }
+  const ids = parts.map(Number).filter((id) => Number.isInteger(id) && id > 0);
   return [...new Set(ids)];
 }
 

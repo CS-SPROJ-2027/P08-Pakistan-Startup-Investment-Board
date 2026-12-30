@@ -97,8 +97,8 @@ function AdminUsers() {
                 <td>
                   {status === 'pending' ? (
                     <>
-                      <button onClick={() => reviewUser(user, 'approve')}>Approve</button>{' '}
-                      <button className="danger" onClick={() => reviewUser(user, 'reject')}>Reject</button>
+                      <button type="button" onClick={() => reviewUser(user, 'approve')}>Approve</button>{' '}
+                      <button type="button" className="danger" onClick={() => reviewUser(user, 'reject')}>Reject</button>
                     </>
                   ) : (
                     <>

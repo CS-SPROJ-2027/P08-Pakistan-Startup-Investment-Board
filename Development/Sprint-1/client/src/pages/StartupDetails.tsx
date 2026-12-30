@@ -59,8 +59,8 @@ function StartupDetails() {
       <div className="card">
         <h3>Team</h3>
         <ul>
-          {profile.team.map((member, index) => (
-            <li key={index}>
+          {profile.team.map((member) => (
+            <li key={`${member.name} ${member.role}`}>
               {member.name} – {member.role}
             </li>
           ))}
@@ -84,8 +84,8 @@ function StartupDetails() {
             </tr>
           </thead>
           <tbody>
-            {profile.capTable.map((row, index) => (
-              <tr key={index}>
+            {profile.capTable.map((row) => (
+              <tr key={`${row.holder} ${row.percentage}`}>
                 <td>{row.holder}</td>
                 <td>{row.percentage ?? '-'}</td>
               </tr>
@@ -135,8 +135,8 @@ function StartupDetails() {
               <p className="muted">No flags.</p>
             ) : (
               <ul>
-                {readiness.flags.map((flag, index) => (
-                  <li key={index}>
+                {readiness.flags.map((flag) => (
+                  <li key={flag.message}>
                     <strong>{flag.severity}</strong>: {flag.message} ({flag.source})
                     {flag.explanation && <div className="muted">Founder's explanation: {flag.explanation}</div>}
                   </li>

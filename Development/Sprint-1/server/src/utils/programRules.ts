@@ -19,7 +19,7 @@ export interface ProgramInput {
 // "2026-12-31" style date, or '' if empty or not a real date
 function cleanDate(value: unknown) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
-  return isNaN(new Date(value).getTime()) ? '' : value;
+  return Number.isNaN(new Date(value).getTime()) ? '' : value;
 }
 
 // A weight is a whole number from 0 to 100, anything else becomes null

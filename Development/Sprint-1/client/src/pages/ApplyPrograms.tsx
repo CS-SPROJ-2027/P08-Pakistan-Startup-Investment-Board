@@ -145,7 +145,7 @@ function ApplyPrograms() {
                   I agree to share my startup profile with {program.organisation}
                 </label>
                 <p>
-                  <button onClick={() => apply(program)} disabled={!profileReady || !hasReport}>
+                  <button type="button" onClick={() => apply(program)} disabled={!profileReady || !hasReport}>
                     Apply
                   </button>
                 </p>
@@ -179,7 +179,7 @@ function ApplyPrograms() {
                   <td>{STATUS_TEXT[application.status]}</td>
                   <td>
                     {application.status === 'new' && (
-                      <button className="secondary" onClick={() => withdraw(application)}>Withdraw</button>
+                      <button type="button" className="secondary" onClick={() => withdraw(application)}>Withdraw</button>
                     )}
                   </td>
                 </tr>

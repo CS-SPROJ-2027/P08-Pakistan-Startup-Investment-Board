@@ -105,9 +105,14 @@ function cellText(value: ExcelJS.CellValue): string {
   if (value === null || value === undefined) return '';
   if (typeof value === 'number') return value.toLocaleString('en-US');
   if (value instanceof Date) return value.toISOString().slice(0, 10);
-  if (typeof value === 'object' && 'result' in value) return cellText(value.result as ExcelJS.CellValue);
-  if (typeof value === 'object' && 'richText' in value) return value.richText.map((t) => t.text).join('');
-  return String(value);
+  if (typeof value === 'object') {
+    if ('result' in value) return cellText(value.result as ExcelJS.CellValue);
+    if ('richText' in value) return value.richText.map((t) => t.text).join('');
+    if ('text' in value) return String(value.text); // hyperlink: show its text
+    if ('error' in value) return String(value.error); // e.g. #DIV/0!
+    return ''; // a formula with no saved result
+  }
+  return String(value); // plain text or true/false
 }
 
 // A1: sends the sheets of a data room spreadsheet so the page can show the source cell

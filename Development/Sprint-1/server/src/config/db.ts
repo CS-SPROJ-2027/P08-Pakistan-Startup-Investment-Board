@@ -8,7 +8,7 @@ import { Pool, PoolConfig, types } from 'pg';
 import logger from './logger';
 
 // return BIGINT columns (like PKR amounts) as numbers instead of strings
-types.setTypeParser(20, (value) => Number(value));
+types.setTypeParser(20, Number);
 
 const ssl = process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : false;
 

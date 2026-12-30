@@ -10,11 +10,14 @@ export const CITIES = ['Islamabad', 'Karachi', 'Lahore', 'Peshawar', 'Quetta', '
 export const INSTRUMENTS = ['Equity', 'SAFE', 'Convertible note', 'Grant'];
 
 export interface TeamMember {
+  // only used by the page to tell the rows apart, the server ignores it
+  rowId?: number;
   name: string;
   role: string;
 }
 
 export interface Shareholder {
+  rowId?: number;
   holder: string;
   percentage: number | null;
 }

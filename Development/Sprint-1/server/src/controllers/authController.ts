@@ -14,8 +14,9 @@ import { isMfaRequired, createSecret, getQrCode, isCodeCorrect, encryptSecret, d
 import { AppError } from '../middleware/errorHandler';
 import { AuthRequest } from '../middleware/auth';
 
-const ROLES = ['founder', 'investor', 'incubator'];
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ROLES = new Set(['founder', 'investor', 'incubator']);
+// something@domain.com, the domain parts are separated by single dots
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
 // Returns an error message if the registration form is not valid, otherwise null
 function validateRegistration(data: any): string | null {
@@ -26,7 +27,7 @@ function validateRegistration(data: any): string | null {
   if (fields.some((value) => !value || !String(value).trim())) {
     return 'Please fill in all fields';
   }
-  if (!ROLES.includes(role)) {
+  if (!ROLES.has(role)) {
     return 'Please select a valid role';
   }
   if (fullName.trim().length < 3) {
@@ -179,7 +180,7 @@ export async function verifyMfa(req: Request, res: Response, next: NextFunction)
 
     const result = await pool.query('SELECT * FROM users WHERE id = $1', [ticket.id]);
     const user = result.rows[0];
-    if (!user || !user.mfa_secret) {
+    if (!user?.mfa_secret) {
       throw new AppError(401, 'Please enter your email and password again');
     }
 
@@ -212,7 +213,7 @@ export async function getMe(req: AuthRequest, res: Response, next: NextFunction)
       [req.user?.id]
     );
     const user = result.rows[0];
-    if (!user || user.status !== 'approved') {
+    if (user?.status !== 'approved') {
       throw new AppError(401, 'Your account is no longer active');
     }
     res.json({

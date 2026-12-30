@@ -29,7 +29,19 @@ interface Field {
 }
 
 const MAX_SIZE = 25 * 1024 * 1024;
-const ALLOWED = ['pdf', 'xlsx', 'docx'];
+const ALLOWED = new Set(['pdf', 'xlsx', 'docx']);
+
+// text for the Status column of a document
+function documentStatus(doc: Document) {
+  if (doc.status === 'quarantined') return 'Quarantined';
+  return doc.extraction_status === 'extracted' ? 'Extracted' : 'Not yet extracted';
+}
+
+// text for the Status column of an extracted value
+function fieldStatus(field: Field) {
+  if (field.status === 'verify') return 'Verify';
+  return field.status === 'confirmed' ? 'Confirmed' : 'OK';
+}
 
 function DataRoom() {
   const [documentTypes, setDocumentTypes] = useState<string[]>([]);
@@ -74,7 +86,7 @@ function DataRoom() {
       return setError('Please choose a file to upload');
     }
     const extension = file.name.split('.').pop()?.toLowerCase() || '';
-    if (!ALLOWED.includes(extension)) {
+    if (!ALLOWED.has(extension)) {
       return setError('Only PDF, XLSX or DOCX files can be uploaded');
     }
     if (file.size > MAX_SIZE) {
@@ -211,16 +223,10 @@ function DataRoom() {
                   <td>{doc.version}</td>
                   <td>{doc.uploaded_by}</td>
                   <td>{new Date(doc.uploaded_at).toLocaleString()}</td>
-                  <td>
-                    {doc.status === 'quarantined'
-                      ? 'Quarantined'
-                      : doc.extraction_status === 'extracted'
-                        ? 'Extracted'
-                        : 'Not yet extracted'}
-                  </td>
+                  <td>{documentStatus(doc)}</td>
                   <td>
                     {doc.status === 'stored' && (
-                      <button className="secondary" onClick={() => saveFile(`/api/documents/${doc.id}/download`, doc.file_name)}>Download</button>
+                      <button type="button" className="secondary" onClick={() => saveFile(`/api/documents/${doc.id}/download`, doc.file_name)}>Download</button>
                     )}
                   </td>
                 </tr>
@@ -258,7 +264,7 @@ function DataRoom() {
                           value={corrections[field.id] ?? String(field.value)}
                           onChange={(e) => setCorrections({ ...corrections, [field.id]: e.target.value })}
                         />
-                        <button onClick={() => confirmValue(field)}>Confirm</button>
+                        <button type="button" onClick={() => confirmValue(field)}>Confirm</button>
                       </div>
                     ) : (
                       field.value.toLocaleString()
@@ -266,9 +272,7 @@ function DataRoom() {
                   </td>
                   <td>{field.file_name}, {field.source}</td>
                   <td>{field.confidence}</td>
-                  <td>
-                    {field.status === 'verify' ? <strong>Verify</strong> : field.status === 'confirmed' ? 'Confirmed' : 'OK'}
-                  </td>
+                  <td className={field.status === 'verify' ? 'verify' : ''}>{fieldStatus(field)}</td>
                 </tr>
               ))}
             </tbody>

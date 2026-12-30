@@ -90,6 +90,12 @@ Without this the memo still works and uses the rule-based summary.
 - **UC-007 Receive and Rank Startup Applications** (Minaa Azmat): founders see open programs (status open and closing date not passed) under Programs, tick the box to share their profile with the incubator and apply. The application is blocked without that consent, if the profile is not "Ready for review", or if there is no readiness report. Applying gives the incubator access to the profile (removable on the Access page) and notifies its managers. Managers open a program's applications, ranked by fit score: the program's criteria weights applied to the readiness ratings saved with the application, scaled to 0-100, leaving out categories that are "Not assessed". They can filter by sector, stage and city, open an application to see how its score was worked out, and accept, waitlist or reject it. Accepted startups join the program's cohort, the founder is notified, and every application, decision and withdrawal is logged. Founders can withdraw an application until a decision is made. Notifications are shown on the Dashboard (in place of email for now).
 - **MFA for administrators** (UC-022 precondition): after the password, administrators enter a 6-digit code from Google or Microsoft Authenticator. The first login shows a QR code to scan. The secret is stored encrypted, admin pages refuse a login without MFA, 5 wrong codes lock the code step for 15 minutes, and setup, wrong codes and admin logins are written to the audit log. If the phone is lost, `npm run mfa:reset -- admin@psib.pk` (in `server`) turns MFA off for that account so the next login shows a new QR code. `ADMIN_MFA=off` in `.env` turns MFA off, only for demos.
 
+## Security
+
+- **Rate limiting** (`server/src/middleware/rateLimiter.ts`): every address can send 1000 requests in 15 minutes. Login and MFA allow 10 failed attempts and registration allows 20 requests in 15 minutes. After that the server answers with status 429.
+- **Security headers** (Helmet, in `server/src/app.ts`): Content-Security-Policy, Strict-Transport-Security, X-Frame-Options, X-Content-Type-Options and others are sent with every response, and `X-Powered-By` is removed.
+- **CodeQL** (`.github/workflows/codeql.yml`): GitHub scans the code on every push to `main` and once a week.
+
 ## Deployment (Render)
 
 The live demo runs on Render as one web service (Node), deployed from the `main` branch. The server serves the built React app.

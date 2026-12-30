@@ -181,9 +181,9 @@ button.secondary {
 
 .filters {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0 16px;
-  margin-bottom: 0;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
 .filters label {
@@ -200,10 +200,27 @@ td.best {
   font-weight: bold;
 }
 
+/* UC-005 data room: values the founder still has to check */
+td.verify {
+  font-weight: bold;
+}
+
 /* UC-016 evidence page: the source cell */
 td.evidence {
   background-color: #fff3b0;
   outline: 2px solid #e0a800;
+  font-weight: bold;
+}
+
+/* group of checkboxes with a title, the title looks like a normal label */
+fieldset {
+  border: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
   font-weight: bold;
 }
 
@@ -212,12 +229,4 @@ label.inline {
   display: inline-block;
   font-weight: normal;
   margin-right: 16px;
-}
-
-/* UC-022: audit log filters side by side */
-.filters {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
-  margin-bottom: 12px;
 }

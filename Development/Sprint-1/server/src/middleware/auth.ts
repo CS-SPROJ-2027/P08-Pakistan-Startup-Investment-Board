@@ -23,7 +23,7 @@ export interface AuthRequest extends Request {
 // Checks the login token and saves the user's id and role on the request
 export function verifyToken(req: AuthRequest, res: Response, next: NextFunction) {
   const header = req.headers.authorization;
-  if (!header || !header.startsWith('Bearer ')) {
+  if (!header?.startsWith('Bearer ')) {
     return next(new AppError(401, 'Please log in first'));
   }
   try {

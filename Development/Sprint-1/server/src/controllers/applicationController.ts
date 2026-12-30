@@ -15,7 +15,7 @@ import { notifyUser, notifyOrganisation } from '../utils/notify';
 import { calculateFitScore } from '../utils/fitScore';
 import { SECTORS, STAGES, CITIES } from '../utils/profileRules';
 
-const DECISIONS = ['accepted', 'waitlisted', 'rejected'];
+const DECISIONS = new Set(['accepted', 'waitlisted', 'rejected']);
 
 // Checks an id from the URL or body
 function toId(value: unknown, name: string) {
@@ -266,7 +266,7 @@ export async function decideApplication(req: AuthRequest, res: Response, next: N
     const program = await getOwnProgram(req.user!.id, toId(req.params.id, 'program'));
     const applicationId = toId(req.params.applicationId, 'application');
     const status = req.body.status;
-    if (!DECISIONS.includes(status)) {
+    if (!DECISIONS.has(status)) {
       throw new AppError(400, 'Decision must be accepted, waitlisted or rejected');
     }
 

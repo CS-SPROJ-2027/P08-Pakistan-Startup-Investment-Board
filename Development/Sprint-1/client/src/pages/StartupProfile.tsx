@@ -17,6 +17,27 @@ import {
 
 const AUTOSAVE_SECONDS = 30;
 
+// number inputs give a string; an empty box is saved as null
+function toNumber(value: string): number | null {
+  return value === '' ? null : Number(value);
+}
+
+// every team and cap table row gets its own number, so React keeps
+// the right row when another one is removed
+let lastRowId = 0;
+function newRowId() {
+  lastRowId += 1;
+  return lastRowId;
+}
+
+function addRowIds(profile: Profile): Profile {
+  return {
+    ...profile,
+    team: profile.team.map((member) => ({ ...member, rowId: newRowId() })),
+    capTable: profile.capTable.map((row) => ({ ...row, rowId: newRowId() })),
+  };
+}
+
 function StartupProfile() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [status, setStatus] = useState('draft');
@@ -35,8 +56,9 @@ function StartupProfile() {
   useEffect(() => {
     apiRequest('/profile')
       .then((data) => {
-        setProfile(data.profile);
-        profileRef.current = data.profile;
+        const loaded = addRowIds(data.profile);
+        setProfile(loaded);
+        profileRef.current = loaded;
         setStatus(data.status);
         setLatestVersion(data.latestVersion);
       })
@@ -98,11 +120,6 @@ function StartupProfile() {
     hasChanges.current = true;
     setSaveMessage('Unsaved changes');
     setSuccess('');
-  }
-
-  // number inputs give a string; an empty box is saved as null
-  function toNumber(value: string): number | null {
-    return value === '' ? null : Number(value);
   }
 
   // Save button: saves the draft without submitting
@@ -202,7 +219,7 @@ function StartupProfile() {
         <div className="card">
           <h3>Team *</h3>
           {profile.team.map((member, index) => (
-            <div className="row" key={index}>
+            <div className="row" key={member.rowId}>
               <input
                 placeholder="Name"
                 value={member.name}
@@ -230,7 +247,7 @@ function StartupProfile() {
               </button>
             </div>
           ))}
-          <button type="button" onClick={() => updateProfile({ team: [...profile.team, { name: '', role: '' }] })}>
+          <button type="button" onClick={() => updateProfile({ team: [...profile.team, { rowId: newRowId(), name: '', role: '' }] })}>
             Add team member
           </button>
         </div>
@@ -282,7 +299,7 @@ function StartupProfile() {
             </div>
           )}
           {profile.capTable.map((row, index) => (
-            <div className="row" key={index}>
+            <div className="row" key={row.rowId}>
               <input
                 placeholder="Shareholder"
                 value={row.holder}
@@ -315,7 +332,7 @@ function StartupProfile() {
           ))}
           <button
             type="button"
-            onClick={() => updateProfile({ capTable: [...profile.capTable, { holder: '', percentage: null }] })}
+            onClick={() => updateProfile({ capTable: [...profile.capTable, { rowId: newRowId(), holder: '', percentage: null }] })}
           >
             Add shareholder
           </button>

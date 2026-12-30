@@ -146,7 +146,7 @@ function AdminAudit() {
         <div className="preview" key={alert.userId}>
           <strong>Bulk download alert:</strong> {alert.userName} ({alert.userEmail}) opened or downloaded {alert.documents}{' '}
           documents within 10 minutes, starting {new Date(alert.startedAt).toLocaleString()}.{' '}
-          <button className="secondary" onClick={() => showUser(alert.userId)}>Show this user's activity</button>
+          <button type="button" className="secondary" onClick={() => showUser(alert.userId)}>Show this user's activity</button>
         </div>
       ))}
 
@@ -203,16 +203,16 @@ function AdminAudit() {
           <p>Action: {selected.action}</p>
           <p>Startup: {selected.startupName || '-'}</p>
           <p>Details: {selected.details || '-'}</p>
-          <button className="secondary" onClick={() => setSelected(null)}>Close</button>
+          <button type="button" className="secondary" onClick={() => setSelected(null)}>Close</button>
         </div>
       )}
 
       <div className="card">
-        {loading ? (
-          <p>Loading...</p>
-        ) : entries.length === 0 ? (
+        {loading && <p>Loading...</p>}
+        {!loading && entries.length === 0 && (
           <p className="muted">No entries match these filters.</p>
-        ) : (
+        )}
+        {!loading && entries.length > 0 && (
           <>
             <p className="muted">
               {moreThanLimit ? 'Showing the newest 500 entries. Use the filters to narrow the search.' : `${entries.length} entries, newest first.`}
@@ -238,7 +238,7 @@ function AdminAudit() {
                     <td>{entry.action}</td>
                     <td>{entry.startupName || '-'}</td>
                     <td>
-                      <button className="secondary" onClick={() => openEntry(entry)}>Details</button>
+                      <button type="button" className="secondary" onClick={() => openEntry(entry)}>Details</button>
                     </td>
                   </tr>
                 ))}

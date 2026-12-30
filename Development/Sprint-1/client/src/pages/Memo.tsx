@@ -91,19 +91,17 @@ function Memo() {
       {memo.sections.map((section) => (
         <div className="card" key={section.title}>
           <h3>{section.title}</h3>
-          {section.insufficient ? (
-            <p className="muted">{section.insufficient}</p>
-          ) : section.claims.length === 0 ? (
-            <p className="muted">None found.</p>
-          ) : (
+          {section.insufficient && <p className="muted">{section.insufficient}</p>}
+          {!section.insufficient && section.claims.length === 0 && <p className="muted">None found.</p>}
+          {!section.insufficient && section.claims.length > 0 && (
             <ul>
-              {section.claims.map((claim, index) => (
-                <li key={index}>
+              {section.claims.map((claim) => (
+                <li key={claim.text}>
                   {claim.text}
                   <div className="muted">
                     Source:{' '}
                     {claim.evidence.map((e, i) => (
-                      <span key={i}>
+                      <span key={e.label}>
                         {i > 0 && ' · '}
                         {e.type === 'document' ? (
                           <Link to={`/startups/${id}/documents/${e.documentId}?cell=${encodeURIComponent(e.cell!)}`}>
@@ -136,7 +134,7 @@ function Memo() {
         </div>
       )}
 
-      <button className="secondary" onClick={() => loadMemo(true)}>Write memo again</button>
+      <button type="button" className="secondary" onClick={() => loadMemo(true)}>Write memo again</button>
     </div>
   );
 }

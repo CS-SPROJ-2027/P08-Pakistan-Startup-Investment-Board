@@ -153,7 +153,7 @@ function ProgramApplications() {
                   <td>{part.category}</td>
                   <td>{part.rating === null ? 'Not assessed' : `${part.rating} / 5`}</td>
                   <td>{part.weight}%</td>
-                  <td>{part.points === null ? 'Left out' : part.points}</td>
+                  <td>{part.points ?? 'Left out'}</td>
                 </tr>
               ))}
             </tbody>
@@ -163,18 +163,18 @@ function ProgramApplications() {
           </p>
           {opened.status === 'new' || opened.status === 'waitlisted' ? (
             <p>
-              <button onClick={() => decide(opened, 'accepted')}>Accept</button>{' '}
+              <button type="button" onClick={() => decide(opened, 'accepted')}>Accept</button>{' '}
               {opened.status === 'new' && (
-                <button className="secondary" onClick={() => decide(opened, 'waitlisted')}>Waitlist</button>
+                <button type="button" className="secondary" onClick={() => decide(opened, 'waitlisted')}>Waitlist</button>
               )}{' '}
-              <button className="secondary" onClick={() => decide(opened, 'rejected')}>Reject</button>
+              <button type="button" className="secondary" onClick={() => decide(opened, 'rejected')}>Reject</button>
             </p>
           ) : (
             <p>
               <strong>{STATUS_TEXT[opened.status]}</strong>
             </p>
           )}
-          <button className="secondary" onClick={() => setOpenId(null)}>Close</button>
+          <button type="button" className="secondary" onClick={() => setOpenId(null)}>Close</button>
         </div>
       )}
 
@@ -203,12 +203,12 @@ function ProgramApplications() {
                   <td>{application.stage}</td>
                   <td>{application.city || '-'}</td>
                   <td>
-                    <strong>{application.fitScore === null ? 'Not assessed' : application.fitScore}</strong>
+                    <strong>{application.fitScore ?? 'Not assessed'}</strong>
                   </td>
                   <td>{STATUS_TEXT[application.status]}</td>
                   <td>{new Date(application.appliedAt).toLocaleDateString()}</td>
                   <td>
-                    <button className="secondary" onClick={() => setOpenId(application.id)}>Open</button>
+                    <button type="button" className="secondary" onClick={() => setOpenId(application.id)}>Open</button>
                   </td>
                 </tr>
               ))}

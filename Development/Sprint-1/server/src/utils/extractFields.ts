@@ -82,7 +82,7 @@ export async function extractFromSpreadsheet(buffer: Buffer): Promise<ExtractedF
       // keep only the first row found for each field
       const match = label as { field: string; confidence: number } | null;
       if (match && series.length > 0 && !found.some((f) => f.fieldName === match.field)) {
-        const latest = series[series.length - 1];
+        const latest = series.at(-1)!;
         found.push({
           fieldName: match.field,
           value: latest.value,

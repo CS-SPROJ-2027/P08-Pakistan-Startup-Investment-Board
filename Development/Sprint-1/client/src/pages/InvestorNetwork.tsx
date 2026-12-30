@@ -45,6 +45,11 @@ const EMPTY_FORM = {
   ticketMax: '',
 };
 
+// ticks or unticks a sector or stage
+function toggle(list: string[], value: string) {
+  return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
+}
+
 function InvestorNetwork() {
   const [organisations, setOrganisations] = useState<InvestorOrg[]>([]);
   const [lists, setLists] = useState({ orgTypes: [] as string[], sectors: [] as string[], stages: [] as string[] });
@@ -107,10 +112,6 @@ function InvestorNetwork() {
     });
     setEditingId(org.id);
     setFieldErrors({});
-  }
-
-  function toggle(list: string[], value: string) {
-    return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
   }
 
   async function saveOrg(e: FormEvent) {
@@ -191,7 +192,7 @@ function InvestorNetwork() {
       {error && <p className="error">{error}</p>}
       {message && <p className="success">{message}</p>}
       <p>
-        <button onClick={startAdd}>Add organisation</button>
+        <button type="button" onClick={startAdd}>Add organisation</button>
       </p>
 
       {form && (
@@ -224,8 +225,8 @@ function InvestorNetwork() {
           <input id="contactEmail" type="email" value={form.contactEmail} onChange={(e) => setForm({ ...form, contactEmail: e.target.value })} />
           {fieldErrors.contactEmail && <p className="error">{fieldErrors.contactEmail}</p>}
 
-          <label>Preferred sectors</label>
-          <div>
+          <fieldset>
+            <legend>Preferred sectors</legend>
             {lists.sectors.map((sector) => (
               <label key={sector} className="inline">
                 <input
@@ -237,11 +238,11 @@ function InvestorNetwork() {
                 {sector}
               </label>
             ))}
-          </div>
+          </fieldset>
           {fieldErrors.sectors && <p className="error">{fieldErrors.sectors}</p>}
 
-          <label>Preferred stages</label>
-          <div>
+          <fieldset>
+            <legend>Preferred stages</legend>
             {lists.stages.map((stage) => (
               <label key={stage} className="inline">
                 <input
@@ -253,7 +254,7 @@ function InvestorNetwork() {
                 {stage}
               </label>
             ))}
-          </div>
+          </fieldset>
           {fieldErrors.stages && <p className="error">{fieldErrors.stages}</p>}
 
           <label htmlFor="ticketMin">Ticket size from (PKR)</label>
@@ -315,7 +316,7 @@ function InvestorNetwork() {
                     <td>{inv.status === 'pending' || inv.status === 'expired' ? new Date(inv.expires_at).toLocaleDateString() : '-'}</td>
                     <td>
                       {inv.status === 'expired' && selected.status !== 'Inactive' && (
-                        <button className="secondary" onClick={() => resend(inv)}>Resend</button>
+                        <button type="button" className="secondary" onClick={() => resend(inv)}>Resend</button>
                       )}
                     </td>
                   </tr>
@@ -341,8 +342,8 @@ function InvestorNetwork() {
                 <button type="submit">Create invitation</button>
               </form>
               <p>
-                <button className="secondary" onClick={() => startEdit(selected)}>Edit details</button>{' '}
-                <button className="secondary" onClick={deactivate}>Deactivate</button>
+                <button type="button" className="secondary" onClick={() => startEdit(selected)}>Edit details</button>{' '}
+                <button type="button" className="secondary" onClick={deactivate}>Deactivate</button>
               </p>
             </>
           )}
@@ -380,7 +381,7 @@ function InvestorNetwork() {
                     {org.analysts > 0 && <div className="muted">{org.analysts} analyst(s)</div>}
                   </td>
                   <td>
-                    <button className="secondary" onClick={() => openOrg(org.id)}>Open</button>
+                    <button type="button" className="secondary" onClick={() => openOrg(org.id)}>Open</button>
                   </td>
                 </tr>
               ))}

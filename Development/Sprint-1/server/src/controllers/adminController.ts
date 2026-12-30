@@ -9,13 +9,13 @@ import logger from '../config/logger';
 import { AppError } from '../middleware/errorHandler';
 import { AuthRequest } from '../middleware/auth';
 
-const STATUSES = ['pending', 'approved', 'rejected'];
+const STATUSES = new Set(['pending', 'approved', 'rejected']);
 
 // Lists accounts with the given status (pending by default)
 export async function getUsers(req: AuthRequest, res: Response, next: NextFunction) {
   try {
     const status = (req.query.status as string) || 'pending';
-    if (!STATUSES.includes(status)) {
+    if (!STATUSES.has(status)) {
       throw new AppError(400, 'Invalid status filter');
     }
 

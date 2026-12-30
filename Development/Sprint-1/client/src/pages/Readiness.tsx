@@ -108,7 +108,7 @@ function Readiness() {
       {error && <p className="error">{error}</p>}
       {message && <p className="success">{message}</p>}
 
-      <button onClick={runCheck} disabled={running}>{running ? 'Checking...' : 'Run readiness check'}</button>
+      <button type="button" onClick={runCheck} disabled={running}>{running ? 'Checking...' : 'Run readiness check'}</button>
 
       {!report ? (
         <p className="muted">You have not run a readiness check yet.</p>
@@ -163,7 +163,7 @@ function Readiness() {
                           </span>
                         ) : (
                           r.rating !== null && (
-                            <button className="secondary" onClick={() => setDisputeCategory(r.category)}>Dispute</button>
+                            <button type="button" className="secondary" onClick={() => setDisputeCategory(r.category)}>Dispute</button>
                           )
                         )}
                       </td>
@@ -177,8 +177,8 @@ function Readiness() {
               <div className="preview">
                 <label htmlFor="disputeReason">Why do you disagree with the {disputeCategory} rating?</label>
                 <textarea id="disputeReason" value={disputeReason} onChange={(e) => setDisputeReason(e.target.value)} />
-                <button onClick={sendDispute}>Send to admin</button>{' '}
-                <button className="secondary" onClick={() => setDisputeCategory('')}>Cancel</button>
+                <button type="button" onClick={sendDispute}>Send to admin</button>{' '}
+                <button type="button" className="secondary" onClick={() => setDisputeCategory('')}>Cancel</button>
               </div>
             )}
           </div>
@@ -199,7 +199,7 @@ function Readiness() {
                 </thead>
                 <tbody>
                   {report.flags.map((flag, index) => (
-                    <tr key={index}>
+                    <tr key={flag.message}>
                       <td>{flag.severity}</td>
                       <td>{flag.message}</td>
                       <td>{flag.source}</td>
@@ -213,7 +213,7 @@ function Readiness() {
                               placeholder="Add an explanation"
                               onChange={(e) => setExplanations({ ...explanations, [index]: e.target.value })}
                             />
-                            <button onClick={() => saveExplanation(index)}>Save</button>
+                            <button type="button" onClick={() => saveExplanation(index)}>Save</button>
                           </div>
                         )}
                       </td>

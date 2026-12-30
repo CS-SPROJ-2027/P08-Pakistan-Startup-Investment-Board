@@ -10,7 +10,7 @@ interface Props {
   onLogout: () => void;
 }
 
-function Navbar({ user, onLogout }: Props) {
+function Navbar({ user, onLogout }: Readonly<Props>) {
   return (
     <nav className="navbar">
       <Link to="/" className="brand">PSIB</Link>
@@ -30,7 +30,7 @@ function Navbar({ user, onLogout }: Props) {
           {user.role === 'admin' && <Link to="/admin/disputes">Disputes</Link>}
           {user.role === 'admin' && <Link to="/admin/audit">Audit Log</Link>}
           <span className="nav-user">{user.fullName} ({user.role})</span>
-          <button className="nav-button" onClick={onLogout}>Logout</button>
+          <button type="button" className="nav-button" onClick={onLogout}>Logout</button>
         </>
       ) : (
         <>

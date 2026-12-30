@@ -302,7 +302,7 @@ export async function checkInvitation(req: Request, res: Response, next: NextFun
       [hashToken(token)]
     );
     const invite = result.rows[0];
-    if (!invite || invite.status !== 'pending' || invite.deactivated_at) {
+    if (invite?.status !== 'pending' || invite.deactivated_at) {
       throw new AppError(404, 'This invitation link is not valid. Please ask the incubator for a new one');
     }
     if (new Date(invite.expires_at) < new Date()) {

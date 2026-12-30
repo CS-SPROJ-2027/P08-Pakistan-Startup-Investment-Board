@@ -1,15 +1,16 @@
 /**
  * Rules for investor organisations and analyst invitations (UC-003).
  */
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 import { SECTORS, STAGES } from './profileRules';
 
 export const ORG_TYPES = ['VC firm', 'Angel network', 'Family office', 'Corporate investor', 'Other'];
 export const INVITE_DAYS = 14;
 
 // personal email providers are not accepted as an organisation email
-const PERSONAL_DOMAINS = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'live.com', 'icloud.com', 'aol.com', 'proton.me'];
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PERSONAL_DOMAINS = new Set(['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'live.com', 'icloud.com', 'aol.com', 'proton.me']);
+// something@domain.com, the domain parts are separated by single dots
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
 // "Sara@Indus.vc" -> "indus.vc"
 export function emailDomain(email: string) {
@@ -17,7 +18,7 @@ export function emailDomain(email: string) {
 }
 
 export function isOrganisationEmail(email: string) {
-  return EMAIL_PATTERN.test(email.trim()) && !PERSONAL_DOMAINS.includes(emailDomain(email));
+  return EMAIL_PATTERN.test(email.trim()) && !PERSONAL_DOMAINS.has(emailDomain(email));
 }
 
 export interface InvestorOrgInput {

@@ -5,9 +5,11 @@
  */
 import express from 'express';
 import cors from 'cors';
-import path from 'path';
+import helmet from 'helmet';
+import path from 'node:path';
 import pool from './config/db';
 import { notFound, errorHandler } from './middleware/errorHandler';
+import { generalLimiter } from './middleware/rateLimiter';
 import authRoutes from './routes/authRoutes';
 import adminRoutes from './routes/adminRoutes';
 import profileRoutes from './routes/profileRoutes';
@@ -23,7 +25,19 @@ import { getNotifications } from './controllers/applicationController';
 import { verifyToken } from './middleware/auth';
 
 const app = express();
+// do not tell visitors that the server runs on Express
+app.disable('x-powered-by');
 
+// Render puts 3 proxies in front of the app. Without this every visitor
+// would have the same address and share one rate limit.
+if (process.env.RENDER) {
+  app.set('trust proxy', 3);
+}
+
+// Security headers, e.g. only our own scripts may run and the site cannot be shown in a frame.
+// upgradeInsecureRequests is off so the site also works on http://localhost
+app.use(helmet({ contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } } }));
+app.use(generalLimiter);
 app.use(cors({ origin: process.env.CLIENT_URL }));
 app.use(express.json());
 

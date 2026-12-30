@@ -226,6 +226,24 @@ export async function getDisputes(req: AuthRequest, res: Response, next: NextFun
   }
 }
 
+// Checks the administrator's decision on a dispute, and throws if something is missing or wrong
+function checkReview(disputeId: number, body: any, reason: string) {
+  if (!Number.isInteger(disputeId) || disputeId <= 0) {
+    throw new AppError(400, 'Invalid dispute id');
+  }
+  if (body.action !== 'override' && body.action !== 'keep') {
+    throw new AppError(400, 'Action must be override or keep');
+  }
+  if (reason.length < 5) {
+    throw new AppError(400, 'Please give a reason (at least 5 characters)');
+  }
+  const newRating = Number(body.newRating);
+  const validRating = body.newRating !== '' && Number.isInteger(newRating) && newRating >= 0 && newRating <= 5;
+  if (body.action === 'override' && !validRating) {
+    throw new AppError(400, 'New rating must be a whole number from 0 to 5');
+  }
+}
+
 // Admin: overrides a disputed rating or keeps it. The reason is written to the audit log
 export async function reviewDispute(req: AuthRequest, res: Response, next: NextFunction) {
   try {
@@ -234,18 +252,7 @@ export async function reviewDispute(req: AuthRequest, res: Response, next: NextF
     const reason = typeof req.body.reason === 'string' ? req.body.reason.trim() : '';
     const newRating = Number(req.body.newRating);
 
-    if (!Number.isInteger(disputeId) || disputeId <= 0) {
-      throw new AppError(400, 'Invalid dispute id');
-    }
-    if (action !== 'override' && action !== 'keep') {
-      throw new AppError(400, 'Action must be override or keep');
-    }
-    if (reason.length < 5) {
-      throw new AppError(400, 'Please give a reason (at least 5 characters)');
-    }
-    if (action === 'override' && (req.body.newRating === '' || !Number.isInteger(newRating) || newRating < 0 || newRating > 5)) {
-      throw new AppError(400, 'New rating must be a whole number from 0 to 5');
-    }
+    checkReview(disputeId, req.body, reason);
 
     const found = await pool.query(
       `SELECT d.*, r.ratings, r.profile_id FROM rating_disputes d

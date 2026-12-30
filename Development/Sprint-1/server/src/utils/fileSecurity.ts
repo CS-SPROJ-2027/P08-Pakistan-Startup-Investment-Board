@@ -1,7 +1,7 @@
 /**
  * File checks, malware scan and encryption for data room uploads (UC-005).
  */
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 
 export const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25 MB
 export const ALLOWED_TYPES = ['pdf', 'xlsx', 'docx'];
@@ -9,7 +9,7 @@ export const ALLOWED_TYPES = ['pdf', 'xlsx', 'docx'];
 // Returns the file extension in lower case, e.g. "report.PDF" -> "pdf"
 export function getExtension(fileName: string) {
   const parts = fileName.split('.');
-  return parts.length > 1 ? parts[parts.length - 1].toLowerCase() : '';
+  return parts.length > 1 ? parts.at(-1)!.toLowerCase() : '';
 }
 
 // Content type used when the founder downloads a file

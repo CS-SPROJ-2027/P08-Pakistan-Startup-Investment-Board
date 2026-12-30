@@ -91,8 +91,8 @@ function AdminDisputes() {
             value={reasons[d.id] || ''}
             onChange={(e) => setReasons({ ...reasons, [d.id]: e.target.value })}
           />
-          <button onClick={() => review(d, 'override')}>Override rating</button>{' '}
-          <button className="secondary" onClick={() => review(d, 'keep')}>Keep rating</button>
+          <button type="button" onClick={() => review(d, 'override')}>Override rating</button>{' '}
+          <button type="button" className="secondary" onClick={() => review(d, 'keep')}>Keep rating</button>
         </div>
       ))}
     </div>

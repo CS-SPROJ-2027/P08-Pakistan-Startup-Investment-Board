@@ -66,31 +66,17 @@ function closeEnough(a: number, b: number) {
   return Math.abs(a - b) <= Math.abs(b) * 0.1;
 }
 
-export function buildReport(
+// ---- consistency checks ----
+
+// Problems inside the profile, or between the profile and the financial statement
+function checkProfile(
   profile: Profile,
-  status: string,
-  documents: DocumentInfo[],
-  statement: Record<string, StatementValue>
+  statement: Record<string, StatementValue>,
+  hasCapTable: boolean,
+  capTotal: number,
+  revenue: StatementValue | null
 ) {
   const flags: Flag[] = [];
-  const hasDoc = (type: string) => documents.some((d) => d.doc_type === type);
-
-  // E2: documents are only checked if at least one file was extracted
-  const documentsChecked = documents.some((d) => d.extraction_status === 'extracted');
-
-  // values from the statement are used only if they are accepted or confirmed by the founder
-  const usable = (field: string) =>
-    statement[field] && statement[field].status !== 'verify' ? statement[field] : null;
-  const revenue = usable('revenue');
-  const burn = usable('burn');
-  const cash = usable('cash');
-  const headcount = usable('headcount');
-
-  // ---- consistency checks ----
-
-  // rounded so that e.g. 33.3 + 33.3 + 33.4 counts as 100
-  const capTotal = Math.round(getCapTableTotal(profile.capTable) * 100) / 100;
-  const hasCapTable = profile.capTable.some((s) => s.holder.trim() !== '');
   if (hasCapTable && capTotal !== 100) {
     flags.push({
       severity: 'high',
@@ -99,8 +85,7 @@ export function buildReport(
       explanation: '',
     });
   }
-
-  if (documentsChecked && revenue && profile.monthlyRevenue !== null && !closeEnough(profile.monthlyRevenue, revenue.value)) {
+  if (revenue && profile.monthlyRevenue !== null && !closeEnough(profile.monthlyRevenue, revenue.value)) {
     flags.push({
       severity: 'high',
       message: `Profile revenue (PKR ${profile.monthlyRevenue.toLocaleString()}) does not match the financial statement (PKR ${revenue.value.toLocaleString()})`,
@@ -108,8 +93,7 @@ export function buildReport(
       explanation: '',
     });
   }
-
-  if (statement.revenue && statement.revenue.status === 'verify') {
+  if (statement.revenue?.status === 'verify') {
     flags.push({
       severity: 'low',
       message: 'Revenue in the financial statement is marked "Verify" and was not used',
@@ -117,7 +101,6 @@ export function buildReport(
       explanation: '',
     });
   }
-
   if (profile.monthlyRevenue && profile.monthlyRevenue > 0 && !profile.activeCustomers) {
     flags.push({
       severity: 'medium',
@@ -126,12 +109,46 @@ export function buildReport(
       explanation: '',
     });
   }
+  return flags;
+}
 
+// Documents that are missing from the data room
+function checkDocuments(documents: DocumentInfo[]) {
+  const flags: Flag[] = [];
   for (const type of REQUIRED_DOCUMENTS) {
-    if (!hasDoc(type)) {
+    if (!documents.some((d) => d.doc_type === type)) {
       flags.push({ severity: 'medium', message: `${type} has not been uploaded`, source: 'Data room', explanation: '' });
     }
   }
+  return flags;
+}
+
+export function buildReport(
+  profile: Profile,
+  status: string,
+  documents: DocumentInfo[],
+  statement: Record<string, StatementValue>
+) {
+  const hasDoc = (type: string) => documents.some((d) => d.doc_type === type);
+
+  // E2: documents are only checked if at least one file was extracted
+  const documentsChecked = documents.some((d) => d.extraction_status === 'extracted');
+
+  // values from the statement are used only if they are accepted or confirmed by the founder
+  const usable = (field: string) => (statement[field]?.status === 'verify' ? null : statement[field] || null);
+  const revenue = usable('revenue');
+  const burn = usable('burn');
+  const cash = usable('cash');
+  const headcount = usable('headcount');
+
+  // rounded so that e.g. 33.3 + 33.3 + 33.4 counts as 100
+  const capTotal = Math.round(getCapTableTotal(profile.capTable) * 100) / 100;
+  const hasCapTable = profile.capTable.some((s) => s.holder.trim() !== '');
+
+  const flags = [
+    ...checkProfile(profile, statement, hasCapTable, capTotal, documentsChecked ? revenue : null),
+    ...checkDocuments(documents),
+  ];
 
   // ---- rubric categories ----
 
@@ -165,9 +182,9 @@ export function buildReport(
   ]);
 
   // ownership held by people who are also in the team list
-  const teamNames = members.map((m) => m.name.trim().toLowerCase());
+  const teamNames = new Set(members.map((m) => m.name.trim().toLowerCase()));
   const founderShare = profile.capTable
-    .filter((s) => teamNames.includes(s.holder.trim().toLowerCase()))
+    .filter((s) => teamNames.has(s.holder.trim().toLowerCase()))
     .reduce((total, s) => total + (s.percentage || 0), 0);
   const capTable = rateCategory('Cap table', hasCapTable, [
     ['At least one shareholder listed', hasCapTable],

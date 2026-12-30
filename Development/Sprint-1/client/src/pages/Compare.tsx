@@ -40,6 +40,12 @@ function ratingOf(s: CompareStartup, category: string) {
   return rating ? rating.rating : null;
 }
 
+// "PKR 500,000 (2026-11)", the period is left out if it is not given
+function formatRevenue(s: CompareStartup) {
+  const period = s.revenuePeriod ? ` (${s.revenuePeriod})` : '';
+  return `PKR ${s.monthlyRevenue!.toLocaleString()}${period}`;
+}
+
 const METRICS: Metric[] = [
   { label: 'Sector', value: (s) => s.sector },
   { label: 'Stage', value: (s) => s.stage },
@@ -49,7 +55,7 @@ const METRICS: Metric[] = [
   {
     label: 'Monthly revenue',
     value: (s) => s.monthlyRevenue,
-    format: (s) => `PKR ${s.monthlyRevenue!.toLocaleString()}${s.revenuePeriod ? ` (${s.revenuePeriod})` : ''}`,
+    format: formatRevenue,
     best: 'high',
   },
   { label: 'Raising', value: (s) => s.roundAmount, format: (s) => `PKR ${s.roundAmount!.toLocaleString()}` },
@@ -155,7 +161,7 @@ function Compare() {
           {sortMetric && (
             <p>
               Sorted by {sortMetric.label}.{' '}
-              <button className="secondary" onClick={() => setSortBy('')}>Clear sort</button>
+              <button type="button" className="secondary" onClick={() => setSortBy('')}>Clear sort</button>
             </p>
           )}
           <table>
@@ -167,7 +173,7 @@ function Compare() {
                     {s.companyName}
                     <div>
                       <Link to={`/startups/${s.id}`}>View</Link> · <Link to={`/startups/${s.id}/memo`}>Memo</Link>{' '}
-                      <button className="secondary" onClick={() => removeStartup(s.id)}>Remove</button>
+                      <button type="button" className="secondary" onClick={() => removeStartup(s.id)}>Remove</button>
                     </div>
                   </th>
                 ))}
@@ -181,7 +187,7 @@ function Compare() {
                     <td>
                       {metric.label}{' '}
                       {metric.best && (
-                        <button className="secondary" onClick={() => setSortBy(metric.label)}>Sort</button>
+                        <button type="button" className="secondary" onClick={() => setSortBy(metric.label)}>Sort</button>
                       )}
                     </td>
                     {columns.map((s) => (
@@ -204,7 +210,7 @@ function Compare() {
               placeholder="e.g. Agritech seed round"
               onChange={(e) => setShortlistName(e.target.value)}
             />
-            <button onClick={saveShortlist}>Save comparison</button>
+            <button type="button" onClick={saveShortlist}>Save comparison</button>
           </div>
         </>
       )}

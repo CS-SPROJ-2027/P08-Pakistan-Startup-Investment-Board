@@ -26,7 +26,7 @@ interface ProfileSummary {
   latestVersion: number | null;
 }
 
-function Dashboard({ user }: Props) {
+function Dashboard({ user }: Readonly<Props>) {
   const [summary, setSummary] = useState<ProfileSummary | null>(null);
   const [error, setError] = useState('');
   const [notifications, setNotifications] = useState<Notification[]>([]);

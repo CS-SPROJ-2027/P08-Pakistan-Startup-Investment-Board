@@ -111,7 +111,7 @@ function Programs() {
                     ) : (
                       <>
                         Draft{' '}
-                        <button className="secondary" onClick={() => openApplications(program)}>
+                        <button type="button" className="secondary" onClick={() => openApplications(program)}>
                           Open applications
                         </button>
                       </>

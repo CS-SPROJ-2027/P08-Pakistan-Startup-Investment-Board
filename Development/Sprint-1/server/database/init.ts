@@ -5,15 +5,15 @@
  * Usage: npm run db:init
  */
 import 'dotenv/config';
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import bcrypt from 'bcryptjs';
 import pool from '../src/config/db';
 import logger from '../src/config/logger';
 
 // Turns a connection error into a message that says what to fix
 function describeError(err: any): string {
-  const code = err.code || (err.errors && err.errors[0] && err.errors[0].code);
+  const code = err.code || err.errors?.[0]?.code;
   if (code === 'ECONNREFUSED') {
     return 'Cannot connect to PostgreSQL. Make sure the PostgreSQL service is running.';
   }
@@ -23,7 +23,7 @@ function describeError(err: any): string {
   if (code === '3D000') {
     return 'Database does not exist. Create a database called psib first.';
   }
-  if (err.message && err.message.includes('Invalid URL')) {
+  if (err.message?.includes('Invalid URL')) {
     return 'DATABASE_URL is not valid. Leave it empty and use DB_USER, DB_PASSWORD etc. instead.';
   }
   return err.message || String(err);

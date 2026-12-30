@@ -30,6 +30,11 @@ interface Shortlist {
 
 const emptyFilters = { sector: '', stage: '', city: '', minRound: '', maxRound: '', sort: 'newest' };
 
+// shows large PKR amounts with commas, e.g. 40,000,000
+function formatPkr(amount: number | null) {
+  return amount === null || amount === undefined ? '-' : `PKR ${amount.toLocaleString()}`;
+}
+
 function SharedStartups() {
   const [filters, setFilters] = useState(emptyFilters);
   const [startups, setStartups] = useState<StartupRow[]>([]);
@@ -79,11 +84,6 @@ function SharedStartups() {
 
   function changeFilter(name: string, value: string) {
     setFilters({ ...filters, [name]: value });
-  }
-
-  // shows large PKR amounts with commas, e.g. 40,000,000
-  function formatPkr(amount: number | null) {
-    return amount === null || amount === undefined ? '-' : `PKR ${amount.toLocaleString()}`;
   }
 
   return (
@@ -138,7 +138,7 @@ function SharedStartups() {
           </select>
         </div>
       </div>
-      <button className="secondary" onClick={() => setFilters(emptyFilters)}>Clear filters</button>
+      <button type="button" className="secondary" onClick={() => setFilters(emptyFilters)}>Clear filters</button>
 
       {error && <p className="error">{error}</p>}
 
@@ -149,16 +149,18 @@ function SharedStartups() {
           </p>
           {total > 0 && (
             <p>
-              <button onClick={openComparison}>Compare selected ({selected.length})</button>
+              <button type="button" onClick={openComparison}>Compare selected ({selected.length})</button>
               <span className="muted"> Tick 2 to 4 startups to compare them.</span>
             </p>
           )}
           {compareError && <p className="error">{compareError}</p>}
-          {total === 0 ? (
+          {total === 0 && (
             <p className="muted">No startups have been shared with your organisation yet.</p>
-          ) : startups.length === 0 ? (
+          )}
+          {total > 0 && startups.length === 0 && (
             <p className="muted">No startups match these filters. Try changing or clearing them.</p>
-          ) : (
+          )}
+          {startups.length > 0 && (
             <table>
               <thead>
                 <tr>

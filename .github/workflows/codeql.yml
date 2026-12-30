@@ -1,0 +1,33 @@
+# Scans the Sprint-1 code for security problems with GitHub CodeQL.
+# Runs on every push and pull request to main, and once a week.
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '20 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  security-events: write
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          build-mode: none
+          config: |
+            paths:
+              - Development/Sprint-1
+
+      - uses: github/codeql-action/analyze@v4

@@ -121,7 +121,7 @@ function AccessSettings() {
                   <td>{grant.organisation_type}</td>
                   <td>{new Date(grant.granted_at).toLocaleDateString()}</td>
                   <td>
-                    <button className="danger" onClick={() => revoke(grant)}>Revoke</button>
+                    <button type="button" className="danger" onClick={() => revoke(grant)}>Revoke</button>
                   </td>
                 </tr>
               ))}
@@ -132,14 +132,16 @@ function AccessSettings() {
 
       <div className="card">
         <h3>Share with an organisation</h3>
-        {!canShare ? (
+        {!canShare && (
           <p className="error">
             Your profile must be submitted and "Ready for review" before you can share it.{' '}
             <Link to="/profile">Go to my profile</Link>
           </p>
-        ) : available.length === 0 ? (
+        )}
+        {canShare && available.length === 0 && (
           <p className="muted">There are no other organisations to share with right now.</p>
-        ) : (
+        )}
+        {canShare && available.length > 0 && (
           <>
             <label htmlFor="organisation">Organisation</label>
             <select id="organisation" value={selected} onChange={(e) => setSelected(e.target.value)}>
@@ -161,8 +163,8 @@ function AccessSettings() {
                   <li>Data room documents and the diligence memo, once they are added</li>
                 </ul>
                 <p className="muted">You can remove their access at any time.</p>
-                <button onClick={confirmGrant}>Confirm and share</button>{' '}
-                <button className="secondary" onClick={() => setSelected('')}>Cancel</button>
+                <button type="button" onClick={confirmGrant}>Confirm and share</button>{' '}
+                <button type="button" className="secondary" onClick={() => setSelected('')}>Cancel</button>
               </div>
             )}
           </>

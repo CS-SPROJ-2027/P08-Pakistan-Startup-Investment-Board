@@ -19,6 +19,11 @@ interface ProgramForm {
   weights: Record<string, number | null>;
 }
 
+// ticks or unticks a sector or stage
+function toggle(list: string[], value: string) {
+  return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
+}
+
 function ProgramFormPage() {
   const [form, setForm] = useState<ProgramForm | null>(null);
   const [categories, setCategories] = useState<string[]>([]);
@@ -113,11 +118,6 @@ function ProgramFormPage() {
     hasChanges.current = true;
   }
 
-  // ticks or unticks a sector or stage
-  function toggle(list: string[], value: string) {
-    return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
-  }
-
   function setWeight(category: string, value: string) {
     updateForm({ weights: { ...form!.weights, [category]: value === '' ? null : Number(value) } });
   }
@@ -165,8 +165,8 @@ function ProgramFormPage() {
         <input id="intakeEnd" type="date" value={form.intakeEnd} onChange={(e) => updateForm({ intakeEnd: e.target.value })} />
         {fieldErrors.intakeEnd && <p className="error">{fieldErrors.intakeEnd}</p>}
 
-        <label>Target sectors</label>
-        <div>
+        <fieldset>
+          <legend>Target sectors</legend>
           {sectors.map((sector) => (
             <label key={sector} className="inline">
               <input
@@ -178,11 +178,11 @@ function ProgramFormPage() {
               {sector}
             </label>
           ))}
-        </div>
+        </fieldset>
         {fieldErrors.sectors && <p className="error">{fieldErrors.sectors}</p>}
 
-        <label>Target stages</label>
-        <div>
+        <fieldset>
+          <legend>Target stages</legend>
           {stages.map((stage) => (
             <label key={stage} className="inline">
               <input
@@ -194,7 +194,7 @@ function ProgramFormPage() {
               {stage}
             </label>
           ))}
-        </div>
+        </fieldset>
         {fieldErrors.stages && <p className="error">{fieldErrors.stages}</p>}
 
         <h3>Criteria weights (rubric {rubricVersion})</h3>

@@ -12,7 +12,7 @@ interface Props {
   children: ReactNode;
 }
 
-function ProtectedRoute({ user, roles, children }: Props) {
+function ProtectedRoute({ user, roles, children }: Readonly<Props>) {
   if (!user) {
     return <Navigate to="/login" replace />;
   }

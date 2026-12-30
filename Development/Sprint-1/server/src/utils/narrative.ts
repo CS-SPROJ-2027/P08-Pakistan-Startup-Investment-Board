@@ -31,7 +31,7 @@ function getFacts(companyName: string, memo: Memo) {
 
 // Numbers in a text, e.g. "PKR 1,200,000 and 18.5%" -> ["1200000", "18.5"]
 function numbersIn(text: string) {
-  return (text.match(/\d[\d,]*(\.\d+)?/g) || []).map((n) => n.replace(/,/g, ''));
+  return (text.match(/\d[\d,]*(\.\d+)?/g) || []).map((n) => n.replaceAll(',', ''));
 }
 
 async function writeWithOllama(facts: string[]) {
@@ -67,28 +67,47 @@ async function writeWithOllama(facts: string[]) {
   return text;
 }
 
+// Sentence about revenue and growth
+function revenueSentence(profile: Profile, numbers: Memo['numbers']) {
+  const { growth, revenue } = numbers;
+  if (revenue === null) {
+    return 'Financial analysis is limited because no financial statement values could be used.';
+  }
+  if (growth === null) {
+    return `Latest monthly revenue is ${pkr(revenue)}.`;
+  }
+  const direction = growth >= 0 ? 'grew' : 'fell';
+  const customers = profile.activeCustomers ? ` from ${profile.activeCustomers.toLocaleString('en-US')} active customers` : '';
+  return `Revenue ${direction} ${Math.abs(growth).toFixed(1)}% in the latest month to ${pkr(revenue)}${customers}.`;
+}
+
+// Sentence about the red flags, or the risks if there are no red flags
+function concernsSentence(memo: Memo) {
+  const redFlags = memo.sections.find((s) => s.title === 'Red flags')!.claims;
+  const risks = memo.sections.find((s) => s.title === 'Risks')!.claims;
+  const realFlags = redFlags.filter((c) => !c.text.startsWith('No red flags'));
+  if (realFlags.length > 0) {
+    // only the problem itself, without the founder's explanation
+    const problems = realFlags.map((c) => c.text.split(' Founder')[0].split(' Not explained')[0].replace(/\.$/, ''));
+    return `Main concerns: ${problems.join('; ')}.`;
+  }
+  if (risks.length > 0) {
+    return `No red flags were found, but ${risks.length} point(s) should be checked.`;
+  }
+  return 'No red flags or risks were found in the available data.';
+}
+
 // Rule-based summary: each sentence is only added when its data exists
 function writeWithRules(profile: Profile, memo: Memo) {
   const n = memo.numbers;
   const sentences: string[] = [];
   const members = profile.team.filter((m) => m.name.trim() !== '').length;
 
-  const words = [profile.stage, profile.sector, 'startup'].filter((w) => w).join(' ');
+  const words = [profile.stage, profile.sector, 'startup'].filter(Boolean).join(' ');
   let intro = `${profile.companyName} is a ${words}`;
   if (profile.city) intro += ` based in ${profile.city}`;
   if (members > 0) intro += ` with a team of ${members}`;
-  sentences.push(`${intro}.`);
-
-  if (n.growth !== null && n.revenue !== null) {
-    sentences.push(
-      `Revenue ${n.growth >= 0 ? 'grew' : 'fell'} ${Math.abs(n.growth).toFixed(1)}% in the latest month to ${pkr(n.revenue)}` +
-        (profile.activeCustomers ? ` from ${profile.activeCustomers.toLocaleString('en-US')} active customers.` : '.')
-    );
-  } else if (n.revenue !== null) {
-    sentences.push(`Latest monthly revenue is ${pkr(n.revenue)}.`);
-  } else {
-    sentences.push('Financial analysis is limited because no financial statement values could be used.');
-  }
+  sentences.push(`${intro}.`, revenueSentence(profile, n));
 
   if (n.grossMargin !== null) {
     sentences.push(`Gross margin is ${n.grossMargin.toFixed(1)}%.`);
@@ -99,18 +118,7 @@ function writeWithRules(profile: Profile, memo: Memo) {
     sentences.push('The startup is currently profitable.');
   }
 
-  const redFlags = memo.sections.find((s) => s.title === 'Red flags')!.claims;
-  const risks = memo.sections.find((s) => s.title === 'Risks')!.claims;
-  const realFlags = redFlags.filter((c) => !c.text.startsWith('No red flags'));
-  if (realFlags.length > 0) {
-    // only the problem itself, without the founder's explanation
-    const problems = realFlags.map((c) => c.text.split(' Founder')[0].split(' Not explained')[0].replace(/\.$/, ''));
-    sentences.push(`Main concerns: ${problems.join('; ')}.`);
-  } else if (risks.length > 0) {
-    sentences.push(`No red flags were found, but ${risks.length} point(s) should be checked.`);
-  } else {
-    sentences.push('No red flags or risks were found in the available data.');
-  }
+  sentences.push(concernsSentence(memo));
   return sentences.join(' ');
 }
 

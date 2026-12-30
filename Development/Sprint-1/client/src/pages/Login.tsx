@@ -14,7 +14,7 @@ interface Props {
   onLogin: (user: User) => void;
 }
 
-function Login({ onLogin }: Props) {
+function Login({ onLogin }: Readonly<Props>) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [code, setCode] = useState('');

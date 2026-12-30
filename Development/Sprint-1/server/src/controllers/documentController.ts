@@ -69,31 +69,36 @@ export async function getDocuments(req: AuthRequest, res: Response, next: NextFu
   }
 }
 
+// Checks the document type and the file, and returns the file extension
+function checkUpload(docType: string, file?: Express.Multer.File) {
+  if (!DOCUMENT_TYPES.includes(docType)) {
+    throw new AppError(400, 'Please select a document type');
+  }
+  if (!file) {
+    throw new AppError(400, 'Please choose a file to upload');
+  }
+
+  // E1: only PDF, XLSX or DOCX files of at most 25 MB
+  const extension = getExtension(file.originalname);
+  if (!ALLOWED_TYPES.includes(extension)) {
+    throw new AppError(400, 'Only PDF, XLSX or DOCX files can be uploaded');
+  }
+  if (file.size > MAX_FILE_SIZE) {
+    throw new AppError(400, 'The file is larger than 25 MB');
+  }
+  if (!hasCorrectFormat(file.buffer, extension)) {
+    throw new AppError(400, `This file is not a real ${extension.toUpperCase()} file`);
+  }
+  return extension;
+}
+
 // Handles a new upload: check, scan, encrypt, store, extract and log
 export async function uploadDocument(req: AuthRequest, res: Response, next: NextFunction) {
   try {
     const profileId = await getProfileId(req.user?.id);
-    const file = req.file;
     const docType = req.body.docType;
-
-    if (!DOCUMENT_TYPES.includes(docType)) {
-      throw new AppError(400, 'Please select a document type');
-    }
-    if (!file) {
-      throw new AppError(400, 'Please choose a file to upload');
-    }
-
-    // E1: only PDF, XLSX or DOCX files of at most 25 MB
-    const extension = getExtension(file.originalname);
-    if (!ALLOWED_TYPES.includes(extension)) {
-      throw new AppError(400, 'Only PDF, XLSX or DOCX files can be uploaded');
-    }
-    if (file.size > MAX_FILE_SIZE) {
-      throw new AppError(400, 'The file is larger than 25 MB');
-    }
-    if (!hasCorrectFormat(file.buffer, extension)) {
-      throw new AppError(400, `This file is not a real ${extension.toUpperCase()} file`);
-    }
+    const extension = checkUpload(docType, req.file);
+    const file = req.file!;
 
     const infected = scanForMalware(file.buffer);
 

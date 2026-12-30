@@ -11,14 +11,14 @@ interface Sheet {
   rows: string[][];
 }
 
-// "C3" -> { column: 2, row: 2 } (both counted from 0)
+// "C3" -> { column: 2, row: 3 } (column counted from 0, row as shown in Excel)
 function parseAddress(address: string) {
-  const letters = address.replace(/[0-9]/g, '');
+  const letters = address.replace(/\d/g, '');
   let column = 0;
   for (const letter of letters) {
-    column = column * 26 + (letter.charCodeAt(0) - 64);
+    column = column * 26 + (letter.codePointAt(0)! - 64);
   }
-  return { column: column - 1, row: Number(address.replace(/[A-Z]/g, '')) - 1 };
+  return { column: column - 1, row: Number(address.replace(/[A-Z]/g, '')) };
 }
 
 function Evidence() {
@@ -49,6 +49,9 @@ function Evidence() {
   }, [sheets]);
 
   const sheet = sheets.find((s) => s.name === sheetName) || sheets[0];
+  // column letters and row numbers, the same as in Excel
+  const columns = sheet?.rows[0]?.map((_, c) => String.fromCodePoint(65 + c)) || [];
+  const rows = sheet?.rows.map((values, r) => ({ number: r + 1, values })) || [];
 
   return (
     <div>
@@ -64,20 +67,20 @@ function Evidence() {
           <thead>
             <tr>
               <th></th>
-              {sheet.rows[0]?.map((_, c) => (
-                <th key={c}>{String.fromCharCode(65 + c)}</th>
+              {columns.map((letter) => (
+                <th key={letter}>{letter}</th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {sheet.rows.map((row, r) => (
-              <tr key={r}>
-                <th>{r + 1}</th>
-                {row.map((value, c) => {
-                  const isTarget = sheet.name === sheetName && r === target.row && c === target.column;
+            {rows.map((row) => (
+              <tr key={row.number}>
+                <th>{row.number}</th>
+                {columns.map((letter, c) => {
+                  const isTarget = sheet.name === sheetName && row.number === target.row && c === target.column;
                   return (
-                    <td key={c} className={isTarget ? 'evidence' : ''} ref={isTarget ? highlighted : null}>
-                      {value}
+                    <td key={letter} className={isTarget ? 'evidence' : ''} ref={isTarget ? highlighted : null}>
+                      {row.values[c]}
                     </td>
                   );
                 })}
