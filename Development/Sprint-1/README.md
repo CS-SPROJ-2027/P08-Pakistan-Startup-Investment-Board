@@ -96,6 +96,22 @@ Without this the memo still works and uses the rule-based summary.
 - **Security headers** (Helmet, in `server/src/app.ts`): Content-Security-Policy, Strict-Transport-Security, X-Frame-Options, X-Content-Type-Options and others are sent with every response, and `X-Powered-By` is removed.
 - **CodeQL** (`.github/workflows/codeql.yml`): GitHub scans the code on every push to `main` and once a week.
 
+## Tests
+
+The Sprint-1 test cases run automatically with [Vitest](https://vitest.dev).
+
+- **Server** (`server/tests`): the test cases from the test report (UC-001 to UC-022, same IDs) plus the security features. They start the app and send real requests to it, using a separate PostgreSQL database called `psib_test`, which is emptied at the start of every run. Create it once with `CREATE DATABASE psib_test;`. If your PostgreSQL user or password is not `postgres`/`postgres`, set `TEST_DATABASE_URL`, e.g. `TEST_DATABASE_URL=postgresql://postgres:yourpassword@localhost:5432/psib_test`. Never point it at the real database.
+- **Client** (`client/tests`): each page is opened with a fake server (answers recorded from the real API in `tests/fixtures/api.json`) and the buttons are clicked, e.g. autosave, uploads, approving accounts and the admin MFA step.
+
+```
+cd server
+npm test                # or npm run test:coverage for the coverage report
+cd ../client
+npm test
+```
+
+The **Build** workflow (`.github/workflows/build.yml`) runs both with coverage on every push and sends the results to SonarQube Cloud.
+
 ## Deployment (Render)
 
 The live demo runs on Render as one web service (Node), deployed from the `main` branch. The server serves the built React app.

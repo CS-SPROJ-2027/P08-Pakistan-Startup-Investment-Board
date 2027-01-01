@@ -1,0 +1,1303 @@
+{
+ "access": {
+  "status": "ready_for_review",
+  "latestVersion": 2,
+  "grants": [
+   {
+    "id": 4,
+    "organisation": "Lahore Founders Lab",
+    "organisation_type": "incubator",
+    "granted_at": "2027-01-01T16:47:49.607Z"
+   },
+   {
+    "id": 1,
+    "organisation": "Indus Ventures",
+    "organisation_type": "investor",
+    "granted_at": "2027-01-01T16:47:49.394Z"
+   }
+  ],
+  "organisations": [
+   {
+    "organisation": "Indus Ventures",
+    "organisation_type": "investor"
+   },
+   {
+    "organisation": "Karachi Hub",
+    "organisation_type": "incubator"
+   },
+   {
+    "organisation": "Lahore Founders Lab",
+    "organisation_type": "incubator"
+   },
+   {
+    "organisation": "Sarmayacar",
+    "organisation_type": "investor"
+   }
+  ],
+  "activity": [
+   {
+    "id": 68,
+    "action": "rating_disputed",
+    "details": "Team rating (5/5) disputed",
+    "created_at": "2027-01-01T16:47:51.853Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 59,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.854Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 58,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.853Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 57,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.851Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 56,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.850Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 55,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.849Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 54,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.847Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 53,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.846Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 52,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.844Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 51,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.841Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 50,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.839Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 49,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.838Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 48,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.836Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 47,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.832Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 46,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.830Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 45,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.829Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 44,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.827Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 43,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.822Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 42,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.821Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 41,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.820Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 40,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.818Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 39,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.816Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 37,
+    "action": "access_granted",
+    "details": "Access given to Sarmayacar",
+    "created_at": "2027-01-01T16:47:49.734Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 30,
+    "action": "application_decided",
+    "details": "Application to \"Spring 2027\" accepted by Lahore Founders Lab",
+    "created_at": "2027-01-01T16:47:49.623Z",
+    "full_name": "Omar Manager"
+   },
+   {
+    "id": 28,
+    "action": "application_submitted",
+    "details": "Applied to \"Spring 2027\" (Lahore Founders Lab)",
+    "created_at": "2027-01-01T16:47:49.608Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 24,
+    "action": "document_viewed",
+    "details": "statement.xlsx opened from the memo",
+    "created_at": "2027-01-01T16:47:49.575Z",
+    "full_name": "Sara Investor"
+   },
+   {
+    "id": 23,
+    "action": "memo_viewed",
+    "details": "Diligence memo viewed by Indus Ventures",
+    "created_at": "2027-01-01T16:47:49.568Z",
+    "full_name": "Sara Investor"
+   },
+   {
+    "id": 21,
+    "action": "shortlisted",
+    "details": "Added to Indus Ventures shortlist \"Seed picks\"",
+    "created_at": "2027-01-01T16:47:49.558Z",
+    "full_name": "Sara Investor"
+   },
+   {
+    "id": 20,
+    "action": "readiness_report_created",
+    "details": "Readiness report created (rubric v1, 0 flag(s))",
+    "created_at": "2027-01-01T16:47:49.549Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 19,
+    "action": "rating_overridden",
+    "details": "Traction rating changed from 4 to 5 by admin. Reason: Cooperative contracts checked",
+    "created_at": "2027-01-01T16:47:49.538Z",
+    "full_name": "Platform Administrator"
+   },
+   {
+    "id": 18,
+    "action": "rating_disputed",
+    "details": "Traction rating (4/5) disputed",
+    "created_at": "2027-01-01T16:47:49.532Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 17,
+    "action": "flag_explained",
+    "details": "Explanation added to flag: Cap table adds up to 90%, not 100%",
+    "created_at": "2027-01-01T16:47:49.528Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 16,
+    "action": "readiness_report_created",
+    "details": "Readiness report created (rubric v1, 2 flag(s))",
+    "created_at": "2027-01-01T16:47:49.525Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 14,
+    "action": "document_downloaded",
+    "details": "statement.xlsx downloaded",
+    "created_at": "2027-01-01T16:47:49.503Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 13,
+    "action": "document_uploaded",
+    "details": "Cap table uploaded: captable.xlsx (version 1)",
+    "created_at": "2027-01-01T16:47:49.499Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 12,
+    "action": "document_quarantined",
+    "details": "contract.pdf quarantined (malware found)",
+    "created_at": "2027-01-01T16:47:49.486Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 11,
+    "action": "document_uploaded",
+    "details": "Incorporation document uploaded: incorporation.pdf (version 1)",
+    "created_at": "2027-01-01T16:47:49.483Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 10,
+    "action": "field_confirmed",
+    "details": "burn confirmed as 680000 (statement.xlsx)",
+    "created_at": "2027-01-01T16:47:49.476Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 9,
+    "action": "document_uploaded",
+    "details": "Financial statement uploaded: statement.xlsx (version 1)",
+    "created_at": "2027-01-01T16:47:49.469Z",
+    "full_name": "Ali Raza"
+   },
+   {
+    "id": 8,
+    "action": "profile_viewed",
+    "details": "Profile viewed by Indus Ventures",
+    "created_at": "2027-01-01T16:47:49.415Z",
+    "full_name": "Sara Investor"
+   },
+   {
+    "id": 4,
+    "action": "access_granted",
+    "details": "Access given to Indus Ventures",
+    "created_at": "2027-01-01T16:47:49.394Z",
+    "full_name": "Ali Raza"
+   }
+  ]
+ },
+ "adminDisputes": {
+  "disputes": [
+   {
+    "id": 2,
+    "companyName": "KissanLink",
+    "category": "Team",
+    "currentRating": 5,
+    "met": [
+     "At least one team member added",
+     "At least two team members",
+     "Every member has a name and role",
+     "A founder or CEO is listed",
+     "Headcount shown in a financial statement"
+    ],
+    "missing": [],
+    "reason": "Our CTO has 8 years of experience in agritech.",
+    "createdAt": "2027-01-01T16:47:51.853Z"
+   }
+  ]
+ },
+ "adminUsers": {
+  "users": [
+   {
+    "id": 10,
+    "full_name": "Nadia Pending",
+    "email": "nadia@qa.pk",
+    "role": "investor",
+    "organisation": "Nadia Capital",
+    "status": "pending",
+    "rejection_reason": null,
+    "created_at": "2027-01-01T16:47:51.846Z",
+    "reviewed_at": null,
+    "reviewed_by_name": null
+   }
+  ]
+ },
+ "applicationsFounder2": {
+  "programs": [
+   {
+    "id": 1,
+    "name": "Spring 2027",
+    "organisation": "Lahore Founders Lab",
+    "sectors": [
+     "Agritech",
+     "Fintech"
+    ],
+    "stages": [
+     "Seed"
+    ],
+    "intake_start": "2026-12-01",
+    "intake_end": "2027-06-30"
+   }
+  ],
+  "applications": [
+   {
+    "id": 2,
+    "program_id": 1,
+    "status": "withdrawn",
+    "created_at": "2027-01-01T16:47:49.613Z",
+    "program_name": "Spring 2027",
+    "organisation": "Lahore Founders Lab"
+   }
+  ],
+  "profileReady": true,
+  "hasReport": true
+ },
+ "documents": {
+  "documentTypes": [
+   "Financial statement",
+   "Incorporation document",
+   "Contract",
+   "Cap table"
+  ],
+  "documents": [
+   {
+    "id": 4,
+    "doc_type": "Cap table",
+    "file_name": "captable.xlsx",
+    "file_size": 6751,
+    "version": 1,
+    "status": "stored",
+    "extraction_status": "extracted",
+    "uploaded_at": "2027-01-01T16:47:49.497Z",
+    "uploaded_by": "Ali Raza"
+   },
+   {
+    "id": 3,
+    "doc_type": "Contract",
+    "file_name": "contract.pdf",
+    "file_size": 77,
+    "version": 1,
+    "status": "quarantined",
+    "extraction_status": "not_extracted",
+    "uploaded_at": "2027-01-01T16:47:49.486Z",
+    "uploaded_by": "Ali Raza"
+   },
+   {
+    "id": 2,
+    "doc_type": "Incorporation document",
+    "file_name": "incorporation.pdf",
+    "file_size": 32,
+    "version": 1,
+    "status": "stored",
+    "extraction_status": "not_extracted",
+    "uploaded_at": "2027-01-01T16:47:49.483Z",
+    "uploaded_by": "Ali Raza"
+   },
+   {
+    "id": 1,
+    "doc_type": "Financial statement",
+    "file_name": "statement.xlsx",
+    "file_size": 6751,
+    "version": 1,
+    "status": "stored",
+    "extraction_status": "extracted",
+    "uploaded_at": "2027-01-01T16:47:49.466Z",
+    "uploaded_by": "Ali Raza"
+   }
+  ],
+  "fields": [
+   {
+    "id": 7,
+    "document_id": 4,
+    "field_name": "revenue",
+    "value": 1200000,
+    "source": "P&L 2026!E3",
+    "confidence": 0.9,
+    "status": "accepted",
+    "file_name": "captable.xlsx"
+   },
+   {
+    "id": 8,
+    "document_id": 4,
+    "field_name": "cogs",
+    "value": 480000,
+    "source": "P&L 2026!E4",
+    "confidence": 0.9,
+    "status": "accepted",
+    "file_name": "captable.xlsx"
+   },
+   {
+    "id": 9,
+    "document_id": 4,
+    "field_name": "costs",
+    "value": 1400000,
+    "source": "P&L 2026!E5",
+    "confidence": 0.9,
+    "status": "accepted",
+    "file_name": "captable.xlsx"
+   },
+   {
+    "id": 10,
+    "document_id": 4,
+    "field_name": "burn",
+    "value": 680000,
+    "source": "P&L 2026!E6",
+    "confidence": 0.6,
+    "status": "verify",
+    "file_name": "captable.xlsx"
+   },
+   {
+    "id": 11,
+    "document_id": 4,
+    "field_name": "cash",
+    "value": 9500000,
+    "source": "P&L 2026!E7",
+    "confidence": 0.9,
+    "status": "accepted",
+    "file_name": "captable.xlsx"
+   },
+   {
+    "id": 12,
+    "document_id": 4,
+    "field_name": "headcount",
+    "value": 14,
+    "source": "P&L 2026!E8",
+    "confidence": 0.9,
+    "status": "accepted",
+    "file_name": "captable.xlsx"
+   },
+   {
+    "id": 1,
+    "document_id": 1,
+    "field_name": "revenue",
+    "value": 1200000,
+    "source": "P&L 2026!E3",
+    "confidence": 0.9,
+    "status": "accepted",
+    "file_name": "statement.xlsx"
+   },
+   {
+    "id": 2,
+    "document_id": 1,
+    "field_name": "cogs",
+    "value": 480000,
+    "source": "P&L 2026!E4",
+    "confidence": 0.9,
+    "status": "accepted",
+    "file_name": "statement.xlsx"
+   },
+   {
+    "id": 3,
+    "document_id": 1,
+    "field_name": "costs",
+    "value": 1400000,
+    "source": "P&L 2026!E5",
+    "confidence": 0.9,
+    "status": "accepted",
+    "file_name": "statement.xlsx"
+   },
+   {
+    "id": 4,
+    "document_id": 1,
+    "field_name": "burn",
+    "value": 680000,
+    "source": "P&L 2026!E6",
+    "confidence": 0.6,
+    "status": "confirmed",
+    "file_name": "statement.xlsx"
+   },
+   {
+    "id": 5,
+    "document_id": 1,
+    "field_name": "cash",
+    "value": 9500000,
+    "source": "P&L 2026!E7",
+    "confidence": 0.9,
+    "status": "accepted",
+    "file_name": "statement.xlsx"
+   },
+   {
+    "id": 6,
+    "document_id": 1,
+    "field_name": "headcount",
+    "value": 14,
+    "source": "P&L 2026!E8",
+    "confidence": 0.9,
+    "status": "accepted",
+    "file_name": "statement.xlsx"
+   }
+  ]
+ },
+ "investorNetwork": {
+  "organisations": [
+   {
+    "id": 1,
+    "name": "Sarmayacar",
+    "orgType": "VC firm",
+    "contactName": "Rabeel Warraich",
+    "contactEmail": "rabeel@sarmayacar.pk",
+    "sectors": [
+     "SaaS"
+    ],
+    "stages": [
+     "Seed"
+    ],
+    "ticketMin": 20000000,
+    "ticketMax": 150000000,
+    "addedBy": "Lahore Founders Lab",
+    "status": "Inactive",
+    "analysts": 1
+   },
+   {
+    "id": 2,
+    "name": "Zayn Capital",
+    "orgType": "Angel network",
+    "contactName": "Zayn Ahmed",
+    "contactEmail": "zayn@zayncapital.pk",
+    "sectors": [
+     "Fintech"
+    ],
+    "stages": [
+     "Seed"
+    ],
+    "ticketMin": 5000000,
+    "ticketMax": 20000000,
+    "addedBy": "Lahore Founders Lab",
+    "status": "Invited",
+    "analysts": 0
+   }
+  ],
+  "orgTypes": [
+   "VC firm",
+   "Angel network",
+   "Family office",
+   "Corporate investor",
+   "Other"
+  ],
+  "sectors": [
+   "Agritech",
+   "Edtech",
+   "E-commerce",
+   "Fintech",
+   "Healthtech",
+   "Logistics",
+   "SaaS",
+   "Other"
+  ],
+  "stages": [
+   "Idea",
+   "Pre-seed",
+   "Seed",
+   "Series A"
+  ]
+ },
+ "investorOrg": {
+  "organisation": {
+   "id": 2,
+   "name": "Zayn Capital",
+   "orgType": "Angel network",
+   "contactName": "Zayn Ahmed",
+   "contactEmail": "zayn@zayncapital.pk",
+   "sectors": [
+    "Fintech"
+   ],
+   "stages": [
+    "Seed"
+   ],
+   "ticketMin": 5000000,
+   "ticketMax": 20000000,
+   "addedBy": "Lahore Founders Lab",
+   "status": "Invited",
+   "analysts": 0
+  },
+  "analysts": [],
+  "invitations": [
+   {
+    "id": 3,
+    "email": "ali@zayncapital.pk",
+    "created_at": "2027-01-01T16:47:51.869Z",
+    "expires_at": "2027-01-15T16:47:51.869Z",
+    "status": "pending"
+   }
+  ]
+ },
+ "memo": {
+  "companyName": "KissanLink",
+  "createdAt": "2027-01-01T16:47:49.567Z",
+  "profileVersion": 2,
+  "dataRoomVersion": 3,
+  "method": "rules",
+  "model": null,
+  "numbers": {
+   "burn": 680000,
+   "cash": 9500000,
+   "growth": 14.285714285714285,
+   "runway": 13.970588235294118,
+   "revenue": 1200000,
+   "grossMargin": 60,
+   "totalGrowth": 50
+  },
+  "pending": [],
+  "sections": [
+   {
+    "title": "Team",
+    "claims": [
+     {
+      "text": "Team of 2: Ali Raza (Founder & CEO), Sana Iqbal (CTO).",
+      "evidence": [
+       {
+        "type": "profile",
+        "label": "Founder-entered profile (version 2)"
+       }
+      ]
+     },
+     {
+      "text": "Team members own 100.0% of the company.",
+      "evidence": [
+       {
+        "type": "profile",
+        "label": "Founder-entered profile (version 2)"
+       }
+      ]
+     },
+     {
+      "text": "Headcount in the financial statement is 14.",
+      "evidence": [
+       {
+        "cell": "P&L 2026!E8",
+        "type": "document",
+        "label": "statement.xlsx, P&L 2026!E8",
+        "documentId": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Market position",
+    "claims": [
+     {
+      "text": "Seed Agritech startup based in Lahore.",
+      "evidence": [
+       {
+        "type": "profile",
+        "label": "Founder-entered profile (version 2)"
+       }
+      ]
+     },
+     {
+      "text": "Raising PKR 50,000,000 through SAFE.",
+      "evidence": [
+       {
+        "type": "profile",
+        "label": "Founder-entered profile (version 2)"
+       }
+      ]
+     },
+     {
+      "text": "Use of funds: Hire 4 engineers and expand to Sindh over the next 18 months.",
+      "evidence": [
+       {
+        "type": "profile",
+        "label": "Founder-entered profile (version 2)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Traction",
+    "claims": [
+     {
+      "text": "350 active customers.",
+      "evidence": [
+       {
+        "type": "profile",
+        "label": "Founder-entered profile (version 2)"
+       }
+      ]
+     },
+     {
+      "text": "Revenue grew 14.3% in the latest month (PKR 1,050,000 to PKR 1,200,000).",
+      "evidence": [
+       {
+        "cell": "P&L 2026!D3",
+        "type": "document",
+        "label": "statement.xlsx, P&L 2026!D3",
+        "documentId": 1
+       },
+       {
+        "cell": "P&L 2026!E3",
+        "type": "document",
+        "label": "statement.xlsx, P&L 2026!E3",
+        "documentId": 1
+       }
+      ]
+     },
+     {
+      "text": "Over 4 months revenue changed by 50.0%.",
+      "evidence": [
+       {
+        "cell": "P&L 2026!B3",
+        "type": "document",
+        "label": "statement.xlsx, P&L 2026!B3",
+        "documentId": 1
+       },
+       {
+        "cell": "P&L 2026!E3",
+        "type": "document",
+        "label": "statement.xlsx, P&L 2026!E3",
+        "documentId": 1
+       }
+      ]
+     },
+     {
+      "text": "Revenue per customer is PKR 3,429 per month.",
+      "evidence": [
+       {
+        "cell": "P&L 2026!E3",
+        "type": "document",
+        "label": "statement.xlsx, P&L 2026!E3",
+        "documentId": 1
+       },
+       {
+        "type": "profile",
+        "label": "Founder-entered profile (version 2)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Financials",
+    "claims": [
+     {
+      "text": "Latest monthly revenue is PKR 1,200,000.",
+      "evidence": [
+       {
+        "cell": "P&L 2026!E3",
+        "type": "document",
+        "label": "statement.xlsx, P&L 2026!E3",
+        "documentId": 1
+       }
+      ]
+     },
+     {
+      "text": "Gross margin is 60.0%.",
+      "evidence": [
+       {
+        "cell": "P&L 2026!E3",
+        "type": "document",
+        "label": "statement.xlsx, P&L 2026!E3",
+        "documentId": 1
+       },
+       {
+        "cell": "P&L 2026!E4",
+        "type": "document",
+        "label": "statement.xlsx, P&L 2026!E4",
+        "documentId": 1
+       }
+      ]
+     },
+     {
+      "text": "Monthly burn is PKR 680,000.",
+      "evidence": [
+       {
+        "cell": "P&L 2026!E6",
+        "type": "document",
+        "label": "statement.xlsx, P&L 2026!E6",
+        "documentId": 1
+       }
+      ]
+     },
+     {
+      "text": "Cash in bank is PKR 9,500,000.",
+      "evidence": [
+       {
+        "cell": "P&L 2026!E7",
+        "type": "document",
+        "label": "statement.xlsx, P&L 2026!E7",
+        "documentId": 1
+       }
+      ]
+     },
+     {
+      "text": "Runway is about 14.0 months (cash divided by burn).",
+      "evidence": [
+       {
+        "cell": "P&L 2026!E7",
+        "type": "document",
+        "label": "statement.xlsx, P&L 2026!E7",
+        "documentId": 1
+       },
+       {
+        "cell": "P&L 2026!E6",
+        "type": "document",
+        "label": "statement.xlsx, P&L 2026!E6",
+        "documentId": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Risks",
+    "claims": []
+   },
+   {
+    "title": "Red flags",
+    "claims": [
+     {
+      "text": "No red flags found in the available data.",
+      "evidence": [
+       {
+        "type": "profile",
+        "label": "Founder-entered profile (version 2)"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "narrative": "KissanLink is a Seed Agritech startup based in Lahore with a team of 2. Revenue grew 14.3% in the latest month to PKR 1,200,000 from 350 active customers. Gross margin is 60.0%. At the current burn of PKR 680,000 a month, cash covers about 14.0 months. No red flags or risks were found in the available data."
+ },
+ "programApplications": {
+  "program": {
+   "id": 1,
+   "name": "Spring 2027",
+   "weights": {
+    "Team": 20,
+    "Traction": 20,
+    "Cap table": 20,
+    "Financials": 20,
+    "Fundraising": 20
+   },
+   "status": "open"
+  },
+  "applications": [
+   {
+    "id": 1,
+    "profileId": 1,
+    "companyName": "KissanLink",
+    "sector": "Agritech",
+    "stage": "Seed",
+    "city": "Lahore",
+    "status": "accepted",
+    "appliedAt": "2027-01-01T16:47:49.607Z",
+    "decidedAt": "2027-01-01T16:47:49.622Z",
+    "reportDate": "2027-01-01T16:47:49.548Z",
+    "fitScore": 96,
+    "fitParts": [
+     {
+      "category": "Team",
+      "weight": 20,
+      "rating": 5,
+      "points": 20
+     },
+     {
+      "category": "Traction",
+      "weight": 20,
+      "rating": 4,
+      "points": 16
+     },
+     {
+      "category": "Cap table",
+      "weight": 20,
+      "rating": 5,
+      "points": 20
+     },
+     {
+      "category": "Financials",
+      "weight": 20,
+      "rating": 5,
+      "points": 20
+     },
+     {
+      "category": "Fundraising",
+      "weight": 20,
+      "rating": 5,
+      "points": 20
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "profileId": 2,
+    "companyName": "PaySaaf",
+    "sector": "Fintech",
+    "stage": "Seed",
+    "city": "Karachi",
+    "status": "withdrawn",
+    "appliedAt": "2027-01-01T16:47:49.613Z",
+    "decidedAt": null,
+    "reportDate": "2027-01-01T16:47:49.509Z",
+    "fitScore": 56,
+    "fitParts": [
+     {
+      "category": "Team",
+      "weight": 20,
+      "rating": 3,
+      "points": 12
+     },
+     {
+      "category": "Traction",
+      "weight": 20,
+      "rating": 2,
+      "points": 8
+     },
+     {
+      "category": "Cap table",
+      "weight": 20,
+      "rating": 4,
+      "points": 16
+     },
+     {
+      "category": "Financials",
+      "weight": 20,
+      "rating": 1,
+      "points": 4
+     },
+     {
+      "category": "Fundraising",
+      "weight": 20,
+      "rating": 4,
+      "points": 16
+     }
+    ]
+   }
+  ],
+  "sectors": [
+   "Agritech",
+   "Edtech",
+   "E-commerce",
+   "Fintech",
+   "Healthtech",
+   "Logistics",
+   "SaaS",
+   "Other"
+  ],
+  "stages": [
+   "Idea",
+   "Pre-seed",
+   "Seed",
+   "Series A"
+  ],
+  "cities": [
+   "Islamabad",
+   "Karachi",
+   "Lahore",
+   "Peshawar",
+   "Quetta",
+   "Faisalabad",
+   "Multan",
+   "Other"
+  ]
+ },
+ "programs": {
+  "programs": [
+   {
+    "id": 2,
+    "name": "Autumn 2027",
+    "intakeStart": "2027-07-01",
+    "intakeEnd": "2027-09-30",
+    "sectors": [
+     "Fintech"
+    ],
+    "stages": [
+     "Seed"
+    ],
+    "weights": {
+     "Team": 20,
+     "Traction": 20,
+     "Cap table": 20,
+     "Financials": 20,
+     "Fundraising": 20
+    },
+    "rubricVersion": "v1",
+    "status": "draft",
+    "cohortName": "Autumn 2027 cohort",
+    "cohortSize": 0,
+    "applicationCount": 0,
+    "createdBy": "Omar Manager",
+    "updatedAt": "2027-01-01T16:47:51.861Z"
+   },
+   {
+    "id": 1,
+    "name": "Spring 2027",
+    "intakeStart": "2026-12-01",
+    "intakeEnd": "2027-06-30",
+    "sectors": [
+     "Agritech",
+     "Fintech"
+    ],
+    "stages": [
+     "Seed"
+    ],
+    "weights": {
+     "Team": 20,
+     "Traction": 20,
+     "Cap table": 20,
+     "Financials": 20,
+     "Fundraising": 20
+    },
+    "rubricVersion": "v1",
+    "status": "open",
+    "cohortName": "Spring 2027 cohort",
+    "cohortSize": 1,
+    "applicationCount": 1,
+    "createdBy": "Omar Manager",
+    "updatedAt": "2027-01-01T16:47:49.599Z"
+   }
+  ],
+  "inProgress": {
+   "id": 3,
+   "name": "Winter 2028",
+   "intakeStart": "",
+   "intakeEnd": "",
+   "sectors": [
+    "Agritech"
+   ],
+   "stages": [],
+   "weights": {
+    "Team": null,
+    "Traction": null,
+    "Cap table": null,
+    "Financials": null,
+    "Fundraising": null
+   },
+   "rubricVersion": "v1",
+   "status": "in_progress",
+   "cohortName": null,
+   "cohortSize": 0,
+   "applicationCount": 0,
+   "createdBy": null,
+   "updatedAt": "2027-01-01T16:47:51.875Z"
+  },
+  "categories": [
+   "Team",
+   "Traction",
+   "Financials",
+   "Cap table",
+   "Fundraising"
+  ],
+  "sectors": [
+   "Agritech",
+   "Edtech",
+   "E-commerce",
+   "Fintech",
+   "Healthtech",
+   "Logistics",
+   "SaaS",
+   "Other"
+  ],
+  "stages": [
+   "Idea",
+   "Pre-seed",
+   "Seed",
+   "Series A"
+  ],
+  "rubricVersion": "v1"
+ },
+ "readiness": {
+  "report": {
+   "id": 3,
+   "rubricVersion": "v1",
+   "documentsChecked": true,
+   "ratings": [
+    {
+     "met": [
+      "At least one team member added",
+      "At least two team members",
+      "Every member has a name and role",
+      "A founder or CEO is listed",
+      "Headcount shown in a financial statement"
+     ],
+     "rating": 5,
+     "missing": [],
+     "category": "Team",
+     "description": "Investor ready"
+    },
+    {
+     "met": [
+      "Has active customers",
+      "At least 100 active customers",
+      "Traction notes written (50+ characters)",
+      "Earning revenue"
+     ],
+     "rating": 4,
+     "missing": [
+      "At least 1,000 active customers"
+     ],
+     "category": "Traction",
+     "description": "Strong"
+    },
+    {
+     "met": [
+      "Monthly revenue and period entered",
+      "Financial statement uploaded",
+      "Profile revenue matches the financial statement",
+      "Monthly burn known from the statement",
+      "Runway of at least 12 months (cash / burn)"
+     ],
+     "rating": 5,
+     "missing": [],
+     "category": "Financials",
+     "description": "Investor ready"
+    },
+    {
+     "met": [
+      "At least one shareholder listed",
+      "Total is exactly 100%",
+      "Every shareholder has a name and percentage",
+      "Team members own more than 50%",
+      "Cap table document uploaded"
+     ],
+     "rating": 5,
+     "missing": [],
+     "category": "Cap table",
+     "description": "Investor ready"
+    },
+    {
+     "met": [
+      "Round amount entered",
+      "Instrument chosen",
+      "Use of funds explained (50+ characters)",
+      "Incorporation document uploaded",
+      "Profile submitted (Ready for review)"
+     ],
+     "rating": 5,
+     "missing": [],
+     "category": "Fundraising",
+     "description": "Investor ready"
+    }
+   ],
+   "flags": [],
+   "createdAt": "2027-01-01T16:47:49.548Z"
+  },
+  "disputes": [
+   {
+    "id": 2,
+    "category": "Team",
+    "reason": "Our CTO has 8 years of experience in agritech.",
+    "status": "pending",
+    "new_rating": null,
+    "admin_reason": null,
+    "created_at": "2027-01-01T16:47:51.853Z"
+   }
+  ]
+ },
+ "profile": {
+  "profile": {
+   "companyName": "KissanLink",
+   "sector": "Agritech",
+   "stage": "Seed",
+   "city": "Lahore",
+   "team": [
+    {
+     "name": "Ali Raza",
+     "role": "Founder & CEO"
+    },
+    {
+     "name": "Sana Iqbal",
+     "role": "CTO"
+    }
+   ],
+   "activeCustomers": 350,
+   "tractionNotes": "350 farmers in Punjab use the app every week, growing 15% month on month.",
+   "revenuePeriod": "2026-10",
+   "monthlyRevenue": 1200000,
+   "capTable": [
+    {
+     "holder": "Ali Raza",
+     "percentage": 60
+    },
+    {
+     "holder": "Sana Iqbal",
+     "percentage": 40
+    }
+   ],
+   "roundAmount": 50000000,
+   "roundInstrument": "SAFE",
+   "useOfFunds": "Hire 4 engineers and expand to Sindh over the next 18 months."
+  },
+  "status": "ready_for_review",
+  "completeness": 100,
+  "missingFields": [],
+  "capTableTotal": 100,
+  "capTableWarning": null,
+  "updatedAt": "2027-01-01T16:47:49.541Z",
+  "submittedAt": "2027-01-01T16:47:49.545Z",
+  "latestVersion": 2
+ },
+ "profileDraft": {
+  "profile": {
+   "companyName": "MediQ",
+   "sector": "Healthtech",
+   "stage": "",
+   "city": "",
+   "team": [],
+   "activeCustomers": null,
+   "tractionNotes": "",
+   "revenuePeriod": "",
+   "monthlyRevenue": null,
+   "capTable": [],
+   "roundAmount": null,
+   "roundInstrument": "",
+   "useOfFunds": ""
+  },
+  "status": "draft",
+  "completeness": 22,
+  "missingFields": [
+   "Stage",
+   "Team (at least one member with name and role)",
+   "Revenue period",
+   "Monthly revenue (PKR)",
+   "Cap table (at least one shareholder)",
+   "Round amount (PKR)",
+   "Round instrument"
+  ],
+  "capTableTotal": 0,
+  "capTableWarning": null,
+  "updatedAt": "2027-01-01T16:47:49.389Z",
+  "submittedAt": null,
+  "latestVersion": null
+ }
+}

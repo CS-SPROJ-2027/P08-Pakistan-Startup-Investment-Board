@@ -1,25 +1,68 @@
+# Runs the Sprint-1 tests with coverage, then sends the code and the
+# coverage report to SonarQube Cloud (as shown in the lecture).
+# The SonarQube step only runs when the SONAR_TOKEN secret is set.
 name: Build
+
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
     types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
 jobs:
-  sonarqube:
-    name: SonarQube
+  build:
+    name: Tests and SonarQube
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
-      - name: Cache SonarQube packages
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: ~/.sonar/cache
-          key: ${{ runner.os }}-sonar
-          restore-keys: ${{ runner.os }}-sonar
-      - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+    # database used only by the server tests
+    services:
+      postgres:
+        image: postgres:16
         env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: psib_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # SonarQube needs the full history to find new code
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Server tests
+        working-directory: Development/Sprint-1/server
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/psib_test
+        run: |
+          npm ci
+          npm run test:coverage
+
+      - name: Client tests
+        working-directory: Development/Sprint-1/client
+        run: |
+          npm ci
+          npm run test:coverage
+
+      # the reports list files as src/...; SonarQube needs the path from the repo root
+      - name: Fix paths in the coverage reports
+        run: |
+          sed -i 's#^SF:#SF:Development/Sprint-1/server/#' Development/Sprint-1/server/coverage/lcov.info
+          sed -i 's#^SF:#SF:Development/Sprint-1/client/#' Development/Sprint-1/client/coverage/lcov.info
+
+      - name: SonarQube Scan
+        if: ${{ env.SONAR_TOKEN != '' }}
+        uses: SonarSource/sonarqube-scan-action@v6

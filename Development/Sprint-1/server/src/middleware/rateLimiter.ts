@@ -3,7 +3,7 @@
  * Stops one address from sending too many requests in a short time.
  * Counts are kept in memory, so they reset if the server restarts (fine for one server).
  */
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 
 const FIFTEEN_MINUTES = 15 * 60 * 1000;
 
