@@ -89,7 +89,7 @@ function InvestorNetwork() {
   }
 
   useEffect(() => {
-    loadList();
+    void loadList();
   }, []);
 
   function startAdd() {
@@ -126,7 +126,7 @@ function InvestorNetwork() {
       setMessage(data.message);
       setForm(null);
       await loadList();
-      openOrg(editingId || data.id);
+      void openOrg(editingId || data.id);
     } catch (err) {
       if (err instanceof ApiError && err.data.fieldErrors) {
         setFieldErrors(err.data.fieldErrors);
@@ -134,7 +134,7 @@ function InvestorNetwork() {
       // E1: the name already exists, show that record instead
       if (err instanceof ApiError && err.data.existing) {
         setForm(null);
-        openOrg(err.data.existing.id);
+        void openOrg(err.data.existing.id);
       }
       setError((err as Error).message);
     }
@@ -150,7 +150,7 @@ function InvestorNetwork() {
       setInviteEmail('');
       await openOrg(selected!.id);
       setInviteLink(window.location.origin + data.link);
-      loadList();
+      void loadList();
     } catch (err) {
       setError((err as Error).message);
     }
@@ -164,7 +164,7 @@ function InvestorNetwork() {
       setMessage(data.message);
       await openOrg(selected!.id);
       setInviteLink(window.location.origin + data.link);
-      loadList();
+      void loadList();
     } catch (err) {
       setError((err as Error).message);
     }
@@ -180,7 +180,7 @@ function InvestorNetwork() {
       const data = await apiRequest(`/investor-network/${selected!.id}/deactivate`, 'POST');
       setMessage(data.message);
       await openOrg(selected!.id);
-      loadList();
+      void loadList();
     } catch (err) {
       setError((err as Error).message);
     }

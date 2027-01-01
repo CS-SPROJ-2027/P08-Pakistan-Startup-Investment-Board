@@ -100,7 +100,6 @@ function Login({ onLogin }: Readonly<Props>) {
             maxLength={6}
             value={code}
             onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-            autoFocus
             required
           />
           {error && <p className="error">{error}</p>}

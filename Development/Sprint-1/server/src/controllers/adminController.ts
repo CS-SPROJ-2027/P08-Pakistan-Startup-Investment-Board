@@ -8,6 +8,7 @@ import pool from '../config/db';
 import logger from '../config/logger';
 import { AppError } from '../middleware/errorHandler';
 import { AuthRequest } from '../middleware/auth';
+import { logSafe } from '../utils/logSafe';
 
 const STATUSES = new Set(['pending', 'approved', 'rejected']);
 
@@ -67,7 +68,7 @@ export async function reviewUser(req: AuthRequest, res: Response, next: NextFunc
       [newStatus, decision === 'reject' ? reason.trim() : null, req.user?.id, userId]
     );
 
-    logger.info(`Admin ${req.user?.id} ${newStatus} account ${user.email}`);
+    logger.info(`Admin ${logSafe(req.user?.id)} ${logSafe(newStatus)} account ${logSafe(user.email)}`);
     res.json({ message: `Account ${newStatus}` });
   } catch (err) {
     next(err);

@@ -70,7 +70,7 @@ function DataRoom() {
   }
 
   useEffect(() => {
-    loadPage();
+    void loadPage();
   }, []);
 
   async function handleUpload(e: FormEvent) {
@@ -109,7 +109,7 @@ function DataRoom() {
       setFile(null);
       setDocType('');
       setFileInputKey(fileInputKey + 1);
-      loadPage();
+      void loadPage();
     }
   }
 
@@ -137,7 +137,7 @@ function DataRoom() {
     try {
       const data = await apiRequest(`/documents/fields/${field.id}/confirm`, 'POST', { value });
       setMessage(data.message);
-      loadPage();
+      void loadPage();
     } catch (err) {
       setError((err as Error).message);
     }

@@ -54,7 +54,7 @@ function AccessSettings() {
   }
 
   useEffect(() => {
-    loadPage();
+    void loadPage();
   }, []);
 
   async function confirmGrant() {
@@ -64,7 +64,7 @@ function AccessSettings() {
       const data = await apiRequest('/access', 'POST', { organisation: selected });
       setMessage(data.message);
       setSelected('');
-      loadPage();
+      void loadPage();
     } catch (err) {
       setError((err as Error).message);
     }
@@ -79,7 +79,7 @@ function AccessSettings() {
     try {
       const data = await apiRequest(`/access/${grant.id}/revoke`, 'POST');
       setMessage(data.message);
-      loadPage();
+      void loadPage();
     } catch (err) {
       setError((err as Error).message);
     }

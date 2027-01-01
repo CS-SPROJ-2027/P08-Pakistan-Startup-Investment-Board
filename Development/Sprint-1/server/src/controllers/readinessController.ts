@@ -13,6 +13,7 @@ import { AuthRequest } from '../middleware/auth';
 import { logAction } from '../utils/auditLog';
 import { rowToProfile } from './profileController';
 import { RUBRIC_VERSION, buildReport, describeRating, Rating, Flag, StatementValue } from '../utils/readinessRules';
+import { logSafe } from '../utils/logSafe';
 
 // Finds the logged in founder's profile row, or throws if they have not started one
 async function getProfileRow(founderId?: number) {
@@ -292,7 +293,7 @@ export async function reviewDispute(req: AuthRequest, res: Response, next: NextF
         : `${dispute.category} rating kept at ${oldRating} by admin. Reason: ${reason}`;
     await logAction(req.user!.id, action === 'override' ? 'rating_overridden' : 'dispute_kept', dispute.profile_id, details.slice(0, 300));
 
-    logger.info(`Admin ${req.user?.id} reviewed dispute ${disputeId}: ${action}`);
+    logger.info(`Admin ${logSafe(req.user?.id)} reviewed dispute ${logSafe(disputeId)}: ${logSafe(action)}`);
     res.json({ message: action === 'override' ? 'Rating overridden' : 'Rating kept' });
   } catch (err) {
     next(err);

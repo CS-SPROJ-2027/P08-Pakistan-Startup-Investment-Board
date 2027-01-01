@@ -11,6 +11,7 @@ import logger from '../config/logger';
 import { AppError } from '../middleware/errorHandler';
 import { AuthRequest } from '../middleware/auth';
 import { logAction } from '../utils/auditLog';
+import { logSafe } from '../utils/logSafe';
 
 // A1: more than this many documents in 10 minutes raises a bulk-download alert
 const BULK_LIMIT = 20;
@@ -221,7 +222,7 @@ export async function exportAuditLog(req: AuthRequest, res: Response, next: Next
 export async function refuseAuditChange(req: AuthRequest, res: Response, next: NextFunction) {
   try {
     await logAction(req.user!.id, 'audit_change_refused', null, `${req.method} ${req.originalUrl} refused`.slice(0, 300));
-    logger.warn(`User ${req.user?.id} tried to ${req.method} ${req.originalUrl}`);
+    logger.warn(`User ${logSafe(req.user?.id)} tried to ${logSafe(req.method)} ${logSafe(req.originalUrl)}`);
     throw new AppError(403, 'Audit log entries cannot be changed or deleted');
   } catch (err) {
     next(err);

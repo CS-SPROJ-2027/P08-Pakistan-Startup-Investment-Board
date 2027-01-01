@@ -9,6 +9,7 @@ import logger from '../config/logger';
 import { AppError } from '../middleware/errorHandler';
 import { AuthRequest } from '../middleware/auth';
 import { logAction } from '../utils/auditLog';
+import { logSafe } from '../utils/logSafe';
 
 // Finds the logged in founder's profile, or throws if they have not started one
 async function getFounderProfile(founderId?: number) {
@@ -116,7 +117,7 @@ export async function grantAccess(req: AuthRequest, res: Response, next: NextFun
     );
     await logAction(req.user!.id, 'access_granted', profile.id, `Access given to ${organisation}`);
 
-    logger.info(`Founder ${req.user?.id} gave access to ${organisation}`);
+    logger.info(`Founder ${logSafe(req.user?.id)} gave access to ${logSafe(organisation)}`);
     res.status(201).json({ message: `Access given to ${organisation}` });
   } catch (err) {
     next(err);
@@ -146,7 +147,7 @@ export async function revokeAccess(req: AuthRequest, res: Response, next: NextFu
     const organisation = result.rows[0].organisation;
     await logAction(req.user!.id, 'access_revoked', profile.id, `Access removed from ${organisation}`);
 
-    logger.info(`Founder ${req.user?.id} removed access from ${organisation}`);
+    logger.info(`Founder ${logSafe(req.user?.id)} removed access from ${logSafe(organisation)}`);
     res.json({ message: `Access removed from ${organisation}` });
   } catch (err) {
     next(err);

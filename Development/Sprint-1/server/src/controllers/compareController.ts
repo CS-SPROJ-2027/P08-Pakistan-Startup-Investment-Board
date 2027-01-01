@@ -13,6 +13,7 @@ import { logAction } from '../utils/auditLog';
 import { SHARED_STARTUPS_SQL } from './investorController';
 import { getLatestReport } from './readinessController';
 import { Flag } from '../utils/readinessRules';
+import { logSafe } from '../utils/logSafe';
 
 // Turns "3,7,9" or [3, 7, 9] into a list of unique ids
 function parseIds(value: unknown) {
@@ -97,7 +98,7 @@ export async function saveShortlist(req: AuthRequest, res: Response, next: NextF
       await logAction(req.user!.id, 'shortlisted', row.id, `Added to ${organisation} shortlist "${name}"`);
     }
 
-    logger.info(`User ${req.user?.id} saved shortlist "${name}"`);
+    logger.info(`User ${logSafe(req.user?.id)} saved shortlist "${logSafe(name)}"`);
     res.status(201).json({ message: `Saved to shortlist "${name}"` });
   } catch (err) {
     next(err);

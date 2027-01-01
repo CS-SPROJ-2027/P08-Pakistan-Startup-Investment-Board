@@ -13,6 +13,7 @@ import { hashToken } from '../utils/investorRules';
 import { isMfaRequired, createSecret, getQrCode, isCodeCorrect, encryptSecret, decryptSecret } from '../utils/mfa';
 import { AppError } from '../middleware/errorHandler';
 import { AuthRequest } from '../middleware/auth';
+import { logSafe } from '../utils/logSafe';
 
 const ROLES = new Set(['founder', 'investor', 'incubator']);
 // something@domain.com, the domain parts are separated by single dots
@@ -94,7 +95,7 @@ export async function register(req: Request, res: Response, next: NextFunction) 
       await logAction(created.rows[0].id, 'invitation_accepted', null, `${email} registered through an invitation to "${organisation}"`);
     }
 
-    logger.info(`New ${role} registered: ${email}`);
+    logger.info(`New ${logSafe(role)} registered: ${logSafe(email)}`);
     res.status(201).json({
       message: 'Registration successful. Your account is pending approval by the administrator.',
     });

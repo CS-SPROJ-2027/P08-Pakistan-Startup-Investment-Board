@@ -53,7 +53,7 @@ function Memo() {
   }
 
   useEffect(() => {
-    loadMemo(false);
+    void loadMemo(false);
   }, [id]);
 
   if (loading) {

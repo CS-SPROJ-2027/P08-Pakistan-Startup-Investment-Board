@@ -90,7 +90,8 @@ function StartupProfile() {
     function handleTabClose() {
       if (hasChanges.current && profileRef.current) {
         // keepalive lets the request finish even after the tab is closed
-        fetch('/api/profile', {
+        // the page is closing, so nothing waits for this request
+        void fetch('/api/profile', {
           method: 'PUT',
           keepalive: true,
           headers: {
@@ -106,7 +107,7 @@ function StartupProfile() {
     return () => {
       clearInterval(timer);
       window.removeEventListener('beforeunload', handleTabClose);
-      saveDraft();
+      void saveDraft();
     };
   }, []);
 

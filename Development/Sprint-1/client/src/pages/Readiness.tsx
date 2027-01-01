@@ -42,7 +42,7 @@ function Readiness() {
   }
 
   useEffect(() => {
-    loadPage();
+    void loadPage();
   }, []);
 
   async function runCheck() {
@@ -53,7 +53,7 @@ function Readiness() {
       const data = await apiRequest('/readiness', 'POST');
       setMessage(data.message);
       setExplanations({});
-      loadPage();
+      void loadPage();
     } catch (err) {
       // on failure the previous report stays on the page
       setError((err as Error).message);
@@ -70,7 +70,7 @@ function Readiness() {
         explanation: explanations[index] || '',
       });
       setMessage(data.message);
-      loadPage();
+      void loadPage();
     } catch (err) {
       setError((err as Error).message);
     }
@@ -87,7 +87,7 @@ function Readiness() {
       setMessage(data.message);
       setDisputeCategory('');
       setDisputeReason('');
-      loadPage();
+      void loadPage();
     } catch (err) {
       setError((err as Error).message);
     }

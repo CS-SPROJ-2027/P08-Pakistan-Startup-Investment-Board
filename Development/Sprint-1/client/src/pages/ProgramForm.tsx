@@ -93,7 +93,8 @@ function ProgramFormPage() {
     function handleTabClose() {
       if (hasChanges.current && formRef.current) {
         // keepalive lets the request finish even after the tab is closed
-        fetch('/api/programs/draft', {
+        // the page is closing, so nothing waits for this request
+        void fetch('/api/programs/draft', {
           method: 'PUT',
           keepalive: true,
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('token')}` },
@@ -106,7 +107,7 @@ function ProgramFormPage() {
     return () => {
       clearInterval(timer);
       window.removeEventListener('beforeunload', handleTabClose);
-      autosave();
+      void autosave();
     };
   }, []);
 

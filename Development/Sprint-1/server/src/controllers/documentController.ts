@@ -22,6 +22,7 @@ import {
 } from '../utils/fileSecurity';
 import { EXTRACTOR_VERSION, extractFromSpreadsheet, ExtractedField } from '../utils/extractFields';
 import { buildTemplate } from '../utils/statementTemplate';
+import { logSafe } from '../utils/logSafe';
 
 export const DOCUMENT_TYPES = ['Financial statement', 'Incorporation document', 'Contract', 'Cap table'];
 
@@ -148,7 +149,7 @@ export async function uploadDocument(req: AuthRequest, res: Response, next: Next
     // E2: malware found, the file is quarantined and only the admin can see it
     if (infected) {
       await logAction(req.user!.id, 'document_quarantined', profileId, `${file.originalname} quarantined (malware found)`);
-      logger.warn(`Malware found in ${file.originalname} uploaded by user ${req.user?.id}`);
+      logger.warn(`Malware found in ${logSafe(file.originalname)} uploaded by user ${logSafe(req.user?.id)}`);
       throw new AppError(422, 'Malware was found in this file. It has been quarantined and will not be shown to anyone.');
     }
 
@@ -170,7 +171,7 @@ export async function uploadDocument(req: AuthRequest, res: Response, next: Next
     }
 
     await logAction(req.user!.id, 'document_uploaded', profileId, `${docType} uploaded: ${file.originalname} (version ${version})`);
-    logger.info(`User ${req.user?.id} uploaded ${file.originalname}`);
+    logger.info(`User ${logSafe(req.user?.id)} uploaded ${logSafe(file.originalname)}`);
 
     res.status(201).json({
       message: extracted

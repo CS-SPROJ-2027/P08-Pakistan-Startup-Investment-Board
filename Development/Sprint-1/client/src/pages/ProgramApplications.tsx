@@ -64,7 +64,7 @@ function ProgramApplications() {
 
   // reload when a filter or the sort order changes
   useEffect(() => {
-    loadApplications();
+    void loadApplications();
   }, [id, filters]);
 
   async function decide(application: Application, status: string) {
@@ -73,7 +73,7 @@ function ProgramApplications() {
     try {
       const data = await apiRequest(`/programs/${id}/applications/${application.id}/decision`, 'POST', { status });
       setMessage(data.message);
-      loadApplications();
+      void loadApplications();
     } catch (err) {
       setError((err as Error).message);
     }

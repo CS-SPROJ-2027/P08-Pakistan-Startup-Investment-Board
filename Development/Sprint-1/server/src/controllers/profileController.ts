@@ -19,6 +19,7 @@ import {
   getCompleteness,
   getCapTableTotal,
 } from '../utils/profileRules';
+import { logSafe } from '../utils/logSafe';
 
 // Converts a database row into the profile object used by the app
 export function rowToProfile(row: any): Profile {
@@ -238,7 +239,7 @@ export async function submitProfile(req: AuthRequest, res: Response, next: NextF
       [row.id]
     );
 
-    logger.info(`Founder ${req.user?.id} submitted profile version ${versionNumber}`);
+    logger.info(`Founder ${logSafe(req.user?.id)} submitted profile version ${logSafe(versionNumber)}`);
     res.json({ ...(await buildResponse(updated.rows[0])), message: `Profile submitted (version ${versionNumber})` });
   } catch (err) {
     next(err);

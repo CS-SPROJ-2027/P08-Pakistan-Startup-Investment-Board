@@ -65,4 +65,7 @@ async function init() {
   }
 }
 
-init();
+init().catch((err) => {
+  logger.error(`Database setup failed: ${describeError(err)}`);
+  process.exitCode = 1;
+});

@@ -17,4 +17,7 @@ async function resetMfa() {
   await pool.end();
 }
 
-resetMfa();
+resetMfa().catch((err) => {
+  console.error(`MFA reset failed: ${(err as Error).message}`);
+  process.exit(1);
+});

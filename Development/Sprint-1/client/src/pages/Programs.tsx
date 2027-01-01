@@ -43,7 +43,7 @@ function Programs() {
   }
 
   useEffect(() => {
-    loadPrograms();
+    void loadPrograms();
   }, []);
 
   async function openApplications(program: Program) {
@@ -52,7 +52,7 @@ function Programs() {
     try {
       const data = await apiRequest(`/programs/${program.id}/open`, 'POST');
       setMessage(data.message);
-      loadPrograms();
+      void loadPrograms();
     } catch (err) {
       setError((err as Error).message);
     }

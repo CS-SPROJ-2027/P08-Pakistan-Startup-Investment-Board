@@ -35,7 +35,7 @@ function AdminUsers() {
   }
 
   useEffect(() => {
-    loadUsers();
+    void loadUsers();
   }, [status]);
 
   async function reviewUser(user: PendingUser, decision: 'approve' | 'reject') {
@@ -52,7 +52,7 @@ function AdminUsers() {
     try {
       const data = await apiRequest(`/admin/users/${user.id}/review`, 'POST', { decision, reason });
       setMessage(`${data.message}: ${user.email}`);
-      loadUsers();
+      void loadUsers();
     } catch (err) {
       setError((err as Error).message);
     }

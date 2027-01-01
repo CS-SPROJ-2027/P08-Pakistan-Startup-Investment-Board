@@ -34,7 +34,7 @@ function AdminDisputes() {
   }
 
   useEffect(() => {
-    loadDisputes();
+    void loadDisputes();
   }, []);
 
   async function review(dispute: Dispute, action: string) {
@@ -47,7 +47,7 @@ function AdminDisputes() {
         reason: reasons[dispute.id] || '',
       });
       setMessage(`${dispute.companyName} – ${dispute.category}: ${data.message}`);
-      loadDisputes();
+      void loadDisputes();
     } catch (err) {
       setError((err as Error).message);
     }

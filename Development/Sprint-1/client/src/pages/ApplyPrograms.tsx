@@ -58,7 +58,7 @@ function ApplyPrograms() {
   }
 
   useEffect(() => {
-    loadPage();
+    void loadPage();
   }, []);
 
   async function apply(program: OpenProgram) {
@@ -71,7 +71,7 @@ function ApplyPrograms() {
     try {
       const data = await apiRequest('/applications', 'POST', { programId: program.id, consent: true });
       setMessage(data.message);
-      loadPage();
+      void loadPage();
     } catch (err) {
       setError((err as Error).message);
     }
@@ -83,7 +83,7 @@ function ApplyPrograms() {
     try {
       const data = await apiRequest(`/applications/${application.id}/withdraw`, 'POST');
       setMessage(data.message);
-      loadPage();
+      void loadPage();
     } catch (err) {
       setError((err as Error).message);
     }

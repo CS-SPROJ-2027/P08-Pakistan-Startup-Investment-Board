@@ -11,6 +11,7 @@ import { AppError } from '../middleware/errorHandler';
 import { AuthRequest } from '../middleware/auth';
 import { logAction } from '../utils/auditLog';
 import { getLatestReport } from './readinessController';
+import { logSafe } from '../utils/logSafe';
 
 // latest submitted version of every startup shared with the user's organisation
 export const SHARED_STARTUPS_SQL = `
@@ -96,7 +97,7 @@ export async function getStartupDetails(req: AuthRequest, res: Response, next: N
     }
 
     await logAction(req.user!.id, 'profile_viewed', profileId, `Profile viewed by ${row.organisation}`);
-    logger.info(`User ${req.user?.id} viewed startup ${profileId}`);
+    logger.info(`User ${logSafe(req.user?.id)} viewed startup ${logSafe(profileId)}`);
 
     res.json({
       id: row.id,
