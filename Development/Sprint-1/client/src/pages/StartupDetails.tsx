@@ -26,7 +26,7 @@ function StartupDetails() {
       .catch((err) => {
         // access was revoked: go back to the list and show why
         if (err instanceof ApiError && err.message.includes('no longer have access')) {
-          navigate('/startups', { replace: true, state: { notice: err.message } });
+          void navigate('/startups', { replace: true, state: { notice: err.message } });
         } else {
           setError((err as Error).message);
         }

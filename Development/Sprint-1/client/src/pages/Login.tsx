@@ -29,7 +29,7 @@ function Login({ onLogin }: Readonly<Props>) {
   function finishLogin(data: { token: string; user: User }) {
     saveLogin(data.token, data.user);
     onLogin(data.user);
-    navigate(data.user.role === 'admin' ? '/admin/users' : '/dashboard');
+    void navigate(data.user.role === 'admin' ? '/admin/users' : '/dashboard');
   }
 
   async function handleSubmit(e: FormEvent) {

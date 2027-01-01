@@ -40,7 +40,7 @@ function App() {
   function handleLogout() {
     clearLogin();
     setUser(null);
-    navigate('/login');
+    void navigate('/login');
   }
 
   return (

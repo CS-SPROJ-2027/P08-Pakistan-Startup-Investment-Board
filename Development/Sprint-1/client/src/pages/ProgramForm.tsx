@@ -131,7 +131,7 @@ function ProgramFormPage() {
     try {
       const data = await apiRequest('/programs/draft/save', 'POST', { ...form, openNow });
       hasChanges.current = false;
-      navigate('/programs', { state: { notice: data.message } });
+      void navigate('/programs', { state: { notice: data.message } });
     } catch (err) {
       if (err instanceof ApiError && err.data.fieldErrors) {
         setFieldErrors(err.data.fieldErrors);

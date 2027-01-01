@@ -79,7 +79,7 @@ function SharedStartups() {
     if (selected.length < 2 || selected.length > 4) {
       return setCompareError('Please select 2 to 4 startups to compare');
     }
-    navigate(`/compare?ids=${selected.join(',')}`);
+    void navigate(`/compare?ids=${selected.join(',')}`);
   }
 
   function changeFilter(name: string, value: string) {
